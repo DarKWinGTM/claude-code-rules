@@ -1,8 +1,8 @@
 # Design - Execution and Goal Frame
 
 > **Parent Rule:** [../execution-and-goal-frame.md](../execution-and-goal-frame.md)
-> **Current Version:** 1.42
-> **Session:** 10d553c2-05c0-41bc-af76-96be83d99cfe
+> **Current Version:** 1.46
+> **Session:** withheld
 > **Full history:** [../changelog/execution-and-goal-frame.changelog.md](../changelog/execution-and-goal-frame.changelog.md)
 
 ---
@@ -11,7 +11,9 @@
 
 ### Operational clarification
 
-Reconcile selected obligations, current evidence and remaining work at start/resume, correction/failure/scope change and before material status/closeout. Keep unaffected passed proof; reuse existing continuation records. This is not a per-command checklist, new task/reviewer mandate or permission to rerun unchanged proof.
+A plan describes the route; it cannot silently narrow what the user selected across discussion turns. Before presenting that plan and at start/resume, compare it with the latest direction and the still-selected outcomes, constraints and proof in the record owned by [Phase, TODO, and Artifact Initiation](phase-todo-artifact.design.md#discussion-continuity). Carry omissions forward, apply the latest explicit decision to each affected item before acting, and preserve unaffected selections. Keep withdrawals and deferrals visible while a stale plan could still drive work. An older plan or a general request to continue cannot restore withdrawn work or bypass a deferral. Keep unselected proposals outside execution. If material intent cannot be recovered, clarify the affected decision rather than assume the plan is complete.
+
+Reconcile the same obligations, current evidence and remaining work at start/resume, correction/failure/scope change and before material status/closeout. Close against each still-selected item's actual result and selected proof; a plan, checkbox or intended check is not evidence. If required work or proof can proceed within the approval already given, return to it instead of ending at a status report. Keep independent authorized work moving when another item is blocked, and report the unmet disposition and enabling condition without declaring the whole outcome complete. Keep unaffected passed proof and reuse existing records, without a per-command checklist, new task/reviewer mandate or unchanged proof reruns.
 
 
 `execution-and-goal-frame.md` is the active runtime owner for discussion/execution mode selection, continuous execution, goal framing, and next-work boundaries.
@@ -27,6 +29,8 @@ It consolidates previously separate rule chains into one body-sufficient runtime
 This design owns the target-state shape for execution continuity, goal-set review, priority balance, and completion-to-next-goal framing.
 
 Understand selected behavior and decision-changing facts before mechanism selection; establish enough data/owner/lifecycle/dependency/failure/acceptance context to compare realistic approaches and order required changes and proof. Distinguish a tentative user method from an explicit constraint, and investigate technical unknowns rather than asking the user to guess platform capabilities. For a pivotal design assumption, connect actual platform capability and the controllable operation/transport boundary to the intended consumer and desired outcome before endorsing costly dependent elaboration. A component check defined around our own assumed behavior does not establish that causal link. Prioritize source/contract inspection or the smallest authorized check/reversible experiment by consequence and reversal cost; revise affected options from the result. Provisional design remains valid without treating an unresolved premise as settled fact. This is proportional reasoning, not mandatory waterfall, exhaustive research, fixed alternative counts, per-design PoC/live proof or per-edit artifacts. User-owned constraints, decisions and existing safety/approval remain binding. [Coding Discipline](coding-discipline.design.md) owns predicates/state/representation and test execution; [Evidence Discipline](evidence-discipline.design.md) owns claim and nonfinding thresholds.
+
+For guards that would materially alter an artifact or how its consumers use it, assess the required restriction separately from the selected behavior to preserve. Enforce the restriction at its checked boundary when that preserves the selected behavior; do not substitute an unnecessary artifact change. Use the existing decision gate for any remaining unselected material trade-off before the affected edit. Required safeguards and authorized transformations remain valid; preservation means consumer behavior, not byte-for-byte fidelity.
 
 Temporary development/test/no-live constraints govern execution, not Product behavior by implication. Test isolation stays at its fitting boundary; selected runtime modes/feature flags remain valid. Unverified assumptions must not become permanent eligibility conditions. Preserve user choices, safety/approval, valid completed work and selected terminal proof.
 

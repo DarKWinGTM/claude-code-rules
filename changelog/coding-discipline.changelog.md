@@ -1,14 +1,15 @@
 # Changelog - Coding Discipline
 
 > **Parent Document:** [../coding-discipline.md](../coding-discipline.md)
-> **Current Version:** 1.14
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 1.15
+> **Session:** withheld
 ---
 
 ## Version History (Unified)
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 1.15 | 2026-12-21 | **[Compact structure, proof and lifecycle guidance](#version-115)** | withheld |
 | 1.14 | 2026-11-14 | **[Context-sensitive data and hash decisions](#version-114)** | 08244912-a195-4926-84e6-8c202c667ba5 |
 | 1.13 | 2026-11-13 | **[Required approved refactor plans and affected-structure assessment](#version-113)** | 08244912-a195-4926-84e6-8c202c667ba5 |
 | 1.12 | 2026-11-11 | **[Clarified lifecycle and operational reporting](#version-112)** | 08244912-a195-4926-84e6-8c202c667ba5 |
@@ -27,6 +28,17 @@
 | | | Summary: Extended `coding-discipline.md` so the merged runtime owner now covers coding/debug root-cause narrowing and tactical-to-strategic convergence for the P098 intent-grounding conversation doctrine release wave. | |
 | 1.0 | 2026-05-16 | **[Created merged runtime owner chain](#version-10)** | 6ecc64cf-8eed-497a-9b84-02f5d5228ee3 |
 | | | Summary: Created `coding-discipline.md` as a body-sufficient merged runtime owner for maintainable code structure, proportionate verification, and tactical-to-strategic convergence in the compact 18-rule runtime set. | |
+
+---
+
+<a id="version-115"></a>
+## Version 1.15: Compact structure, proof and lifecycle guidance
+
+**Date:** 2026-12-21
+**Session:** withheld
+
+- Group decomposition, refactor consent and matching verification by decision. Retain the data and hash guarantees, source-tool lifetime, architecture-fit checks and convergence duties.
+- Local candidate only. [Verification and limits](../phase/phase-073-27-behavior-preserving-runtime-compaction.md).
 
 ---
 

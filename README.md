@@ -19,7 +19,7 @@
 <table>
 <tr>
 <td align="center" width="200">
-  <b>v10.84</b><br><sub>Discussion Continuity</sub>
+  <b>v10.87</b><br><sub>Interactive Decisions</sub>
 </td>
 <td align="center" width="200">
   <b>19</b><br><sub>Active Runtime Rules</sub>
@@ -33,7 +33,11 @@
 </tr>
 </table>
 
-> **Current release:** [v10.84](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/v10.84) refines Tasks1.41, Execution1.42 and workflow-continuity1.2 so task records serve as readable shared memory during evolving, concurrent and branching discussion. Timing/granularity follow context, not a fixed template or task count; recording remains separate from implementation approval. Source82/82, Linux installer fixtures, bounded full-draft interpretations and actual task readback passed. Selected native adoption preserves enriched Skill content; actual Main19/ordered-manifest byte/mode parity and64-path fresh-public source checks passed. Main19 and seven-Skill membership, installers and [AGENTS.md](AGENTS.md) stay unchanged; two Rule bodies change. [P152-02 receipts and limits](phase/phase-152-02-context-aware-discussion-continuity.md#publication-and-final-receipt) distinguish the later completion record from the immutable source tag. Baseline interpretations also supported expected actions: no causal benefit, deterministic loss prevention, automatic session/UI reload, native Windows or whole-project convergence is claimed. [v10.83](phase/phase-152-01-governed-skill-development-and-adoption.md#installation-and-publication-receipt) remains preserved provenance.
+> **Main v10.87 · [Release](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/v10.87) · [Changes](changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087)**
+>
+> When a decision is needed, ask first through the appropriate approval or question prompt. A progress report should not get in the way of the choice. The Rules also distinguish approval from submission and confirmed progress, keep items traceable across follow-ups, and leave deferred work paused.
+>
+> This release includes [v10.86 reporting](changelog/changelog/v10.86-status-and-item-reporting.changelog.md#version-1086) and [v10.85 compaction](changelog/changelog/v10.85-behavior-preserving-runtime-compaction.changelog.md#version-1085). The install command, order of the 19 Rules and separate seven-Skill library are unchanged. [Previous release evidence and limits](phase/phase-152-02-context-aware-discussion-continuity.md#publication-and-final-receipt).
 
 <!-- CTA Buttons -->
 <p>
@@ -296,7 +300,7 @@ The existing launcher still installs only the nineteen Rules to `.claude/rules/`
 |:-----|:--------|:------------|
 | [`accurate-communication.md`](accurate-communication.md) | Evidence-honest wording | Keeps claims, status, progress, and scope wording aligned to checked evidence |
 | [`communication-register.md`](communication-register.md) | Tone and agreement calibration | Natural professional register, high-signal trimming, and evidence-calibrated disagreement |
-| [`explanation-and-presentation.md`](explanation-and-presentation.md) | Explanation, layout, and closing shape | Plain-language-first explanation plus rendering of execution-selected candidate/advisory goal posture |
+| [`explanation-and-presentation.md`](explanation-and-presentation.md) | Explanation, layout, and decision prompts | Explain in plain language, ask through the appropriate channel and present only the next steps selected by Execution |
 | [`audience-surface-disclosure-control.md`](audience-surface-disclosure-control.md) | Audience-aware disclosure | Full direct-user transparency while keeping public/operator surfaces appropriately scoped |
 
 ---

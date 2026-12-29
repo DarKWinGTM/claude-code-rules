@@ -1,8 +1,8 @@
 # Master Changelog - Claude Code Rules
 
 > **Project:** Claude Code Rules System
-> **Current Version:** 10.84
-> **Session:** 10d553c2-05c0-41bc-af76-96be83d99cfe
+> **Current Version:** 10.87
+> **Session:** withheld
 > **Latest Published Version:** 10.84
 > **Version Shards:** [changelog/](changelog/)
 > **Legacy Archive:** [done/master-legacy-v6.3-v9.59.changelog.md](done/master-legacy-v6.3-v9.59.changelog.md)
@@ -13,6 +13,9 @@
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 10.87 | 2026-12-29 | **[Interactive decisions — Main release source, including v10.85–10.86](changelog/v10.87-interactive-decisions.changelog.md#version-1087)** | withheld |
+| 10.86 | 2026-12-29 | **[Status and item reporting — included in v10.87](changelog/v10.86-status-and-item-reporting.changelog.md#version-1086)** | withheld |
+| 10.85 | 2026-12-21 | **[Runtime compaction and verified user installation — included in v10.87](changelog/v10.85-behavior-preserving-runtime-compaction.changelog.md#version-1085)** | withheld |
 | 10.84 | 2026-11-15 | **[Released context-aware discussion continuity — selected installation and public source verified](changelog/v10.84-context-aware-discussion-continuity.changelog.md#version-1084)** | 10d553c2-05c0-41bc-af76-96be83d99cfe |
 | 10.83 | 2026-11-14 | **[Released governed Skill design and maintainable-code procedure — selected installation/public source verified](changelog/v10.83-governed-skill-design-and-maintainable-code.changelog.md#version-1083)** | 10d553c2-05c0-41bc-af76-96be83d99cfe |
 | 10.82 | 2026-11-14 | **[Released context-sensitive data decisions — installed/public source verified](changelog/v10.82-context-sensitive-data-decisions.changelog.md#version-1082)** | 08244912-a195-4926-84e6-8c202c667ba5 |

@@ -1,8 +1,8 @@
 # Design - Coding Discipline
 
 > **Parent Rule:** [../coding-discipline.md](../coding-discipline.md)
-> **Current Version:** 1.14
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 1.15
+> **Session:** withheld
 > **Full history:** [../changelog/coding-discipline.changelog.md](../changelog/coding-discipline.changelog.md)
 
 ---

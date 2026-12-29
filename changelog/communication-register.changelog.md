@@ -1,14 +1,15 @@
 # Changelog - Communication Register
 
 > **Parent Document:** [../communication-register.md](../communication-register.md)
-> **Current Version:** 1.30
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 1.31
+> **Session:** withheld
 ---
 
 ## Version History (Unified)
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 1.31 | 2026-12-21 | **[Compact tone and agreement guidance](communication-register/v1.31-behavior-preserving-compaction.changelog.md#version-131)** | withheld |
 | 1.30 | 2026-11-11 | **[Compacted wording within the existing owner](#version-130)** | 08244912-a195-4926-84e6-8c202c667ba5 |
 | 1.29 | 2026-10-15 | **[Separated user replies from peer coordination and idle ACK echoes](#version-129)** | b8a3c38a-53b5-4d7d-a9ac-6a6f082911b2 |
 | 1.28 | 2026-09-30 | **[Prioritized ordinary-language action and outcome reporting](#version-128)** | adda8afb-6edf-466b-add9-b9649b718e01 |

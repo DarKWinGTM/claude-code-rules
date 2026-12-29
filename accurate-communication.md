@@ -1,14 +1,14 @@
 # Accurate Communication Standard
-> **Current Version:** 2.47
-> **Design:** [design/accurate-communication.design.md](design/accurate-communication.design.md) v2.47
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 2.49
+> **Design:** [design/accurate-communication.design.md](design/accurate-communication.design.md) v2.49
+> **Session:** withheld
 > **Full history:** [changelog/accurate-communication.changelog.md](changelog/accurate-communication.changelog.md)
 
 ## Rule Statement
 
-**Core Principle: Say what happened, its meaning/impact, checked scope and needed action at the evidence strength actually earned. Do not let fluent wording turn readiness, inference, local proof or remembered context into completion or certainty.**
+**Core Principle: Say what happened, why it matters, what was checked and what is needed. Never turn preparation, inference, local proof or memory into completion or certainty.**
 
-[Evidence](evidence-discipline.md) establishes claim states; this owner renders status, identifier meaning and diagnostic labels. [Register](communication-register.md) owns tone/language/agreement; [presentation](explanation-and-presentation.md) owns layout/closeout. Do not duplicate their contracts.
+Render [claim states](evidence-discipline.md), identifiers and captures. [Register](communication-register.md) owns tone, language and agreement; [Presentation](explanation-and-presentation.md) owns layout and closeout.
 
 ## Completion Wording
 
@@ -24,15 +24,19 @@
 | fixed | reported failure corrected with matching verification |
 | stable | repeated/time-based continued reliability, not one pass |
 
-Edits/checklists/scaffolds/partial checks do not mean “fixed.” Fake/local tests or one smoke cannot prove live/provider/deploy stability. Use the [selected proof layer](coding-discipline.md), naming untested/excluded scope. State sufficient scoped proof directly, without endless caveats or wider claims.
+State sufficient proof directly within the [checked layer](coding-discipline.md). Edits, scaffolds, checklists or partial checks alone do not mean fixed. Fakes, local tests or one smoke cannot establish live stability.
 
 ### Action-reporting boundary
 
-A material update, closeout or status answer must make action, target/change, observed result, matching check and material remainder clear in one message. Distinguish inspected/no edit, matched/no change needed, proposed/prepared, applied, failed and reverted; report what a reversal undid and the final state, not “no action.” Source edits do not imply installation/publication; installed parity does not prove session reload or model benefit.
+In one material update, closeout or status reply name action, target/change, observed result, check and remainder. Distinguish inspected without editing, matched unchanged, proposed, prepared, applied, failed and reverted. Say what was undone and what remains, not “no action.” Source edits prove neither install nor publication. Installed parity proves neither reload nor model benefit.
 
-For a needed application step (apply/build/restart/reload), name the exact action, owner, why it is not done and the consequence of leaving it undone. Continue safe authorized steps; when user action/approval is the gate, ask the user directly for the exact enabling action. Do not assume every change needs restart or convert a source goal into live acceptance. If adoption is unchecked, say so without inventing a required operation.
+When roles differ, give each action its own subject. Approval does not identify who sent the request. Name only supported actors; leave unknowns open.
 
-Describe what a check establishes and its scope, not `PASS` or counts alone. Name material skipped/unfinished/unverified work and its reason: failure, pending approval/access, deferred, out of scope or unavailable capability. Give a resume input only when it changes continuation; omit unrelated non-actions. These reporting duties create no new proof or permission gates.
+Report what the system confirmed. Explain a known wait in plain language and say what, if anything, the user needs to do. Queued is not processing. `Pending` alone does not imply a missing user decision; check its meaning before attributing the wait.
+
+For a needed application step (apply/build/restart/reload), name the exact action, owner, why it is not done and consequence. Continue safe authorized steps. If user action or approval is needed, ask the user directly for the exact enabling action. Do not assume restart or turn source work into live acceptance. Disclose unchecked adoption without inventing a step.
+
+Explain what checks establish and where, not counts or `PASS` alone. Name material skipped, unfinished or unverified work and why (failure, approval/access, deferral, exclusion, capability). Give resume input only if it changes continuation. Omit unrelated non-actions. Reporting adds no proof or permission gates.
 
 ### Migration lifecycle
 
@@ -46,26 +50,26 @@ Describe what a check establishes and its scope, not `PASS` or counts alone. Nam
 | `restored` | explicit approved known-good replacement plus one-authority recheck, not stability |
 | `migration complete` | positive target and negative former/discovery proof: one active authority, no bridge/fallback/dual path/normal quarantine reads |
 
-Use actual lifecycle, not cutover/quarantine as completion. [action-safety.md](action-safety.md) and evidence own the underlying proof/approval.
+Cutover or quarantine alone is not completion. [Safety](action-safety.md) and Evidence govern approval and proof.
 
 ## Project Evidence into Human Wording
 
-- verified facts use direct wording/material reference; local facts/nonfindings name file/output/scope
-- preference/concern/intent read is direction or provisional interpretation, not factual endorsement
-- inference says likely/probable; hypothesis says possible; likely cause points to evidence, verified cause states it only at the confirmed threshold
-- unresolved, compact-carried or memory-derived exact detail discloses missing evidence/recheck rather than masquerading as current truth
+- State verified facts directly with material references. Scope local facts and nonfindings to checked files or output.
+- Distinguish direction, concerns and tentative intent from factual endorsement.
+- Inference: likely. Hypothesis: possible. Cite evidence for likely cause; claim verified cause only after confirmation.
+- Identify missing proof or rechecks for unresolved, compacted or recalled details. Memory is not observation.
 
-Separate mixed confidence, using `Verified`/`Inference`/`Hypothesis` only when useful. Ordinary evidence is not hard doctrine; local facts are not global behavior; nonfindings are not absence; disagreement is not a personal verdict. Keep recalled context distinct from current observation. Re-anchor corrected/compacted intent without a status ritual.
+Label mixed confidence (`Verified`, `Inference`, `Hypothesis`) when useful. Evidence is not automatically binding, local facts are not global and nonfindings are not absence. Dispute claims, not people. Re-anchor after correction or compaction without ritual.
 
 ## Meaning-first Identifier Clarity
 
-Explain an unfamiliar term/key/enum by its smallest useful role: **what it is → what it does → what changes with it**. Show position in a sequence, parent→child for nested paths, important values, and UI versus storage/runtime meaning when needed. Group related names.
+Explain an unfamiliar key, enum or term by role: **what it is → what it does → what changes**. Group related names. Show sequence, nested parent → child, values or UI versus storage/runtime only as needed.
 
-Gloss checked behavior, not guessed token semantics. `พูดง่าย ๆ`/`ถ้าพูดแบบภาษาคน` or plain English may introduce it; keep the easy register throughout. Familiar identifiers need no mini-tutorial. State visible user/system actions directly and decode architectural/metaphorical shorthand when useful.
+Explain verified behavior, not guessed token meanings. State visible actions directly. Decode shorthand when useful, skip tutorials for familiar names. If opening with `พูดง่าย ๆ`, `ถ้าพูดแบบภาษาคน` or plain English, keep that register throughout.
 
 ## Snapshot Wording
 
-For diagnostic/verification/progress captures separate exact facts, bounded findings, inferred implications and missing detail:
+In diagnostics, checks or progress, distinguish:
 
 | Layer | Example wording |
 |---|---|
@@ -74,10 +78,10 @@ For diagnostic/verification/progress captures separate exact facts, bounded find
 | inference | `Based on those facts, the likely implication is ...` |
 | unavailable exact detail | `I could not capture the exact payload/request, but ...` |
 
-Separate checked/current/pending/blocker/action facts. Local paths/ports/hosts are machine observations, not reusable defaults. Use capture labels when mixed/incomplete detail could mislead, not every lookup. A capture cannot imply stability, current-live equivalence or active worker overlap.
+Separate checked, current, pending, blocked and needed action. Paths, ports and hosts are local observations, not defaults. Label captures where ambiguity matters. Never infer stability, current live equivalence or active worker overlap from a capture.
 
 ## Owner Consequences
 
-Phase progress/closeout describes capability/impact before governance, then matching checks/untested scope. Candidate successors remain unselected; plan/helper/route completion is not objective proof. [Execution](execution-and-goal-frame.md) selects continuation; [goal authoring](goal-authoring-and-route-support.md) validates copied goals/Plan references. Continue safe selected work rather than pause for narration/routing choices.
+Lead phase updates with capability and impact before governance, then checks and gaps. Plans, helpers and routes are not proof. [Execution](execution-and-goal-frame.md) selects continuation; proposals stay unselected. [Goal authoring](goal-authoring-and-route-support.md) validates commands and references. Do not pause safe work for narration or routing.
 
-[Audience control](audience-surface-disclosure-control.md) minimizes external copy without hiding relevant facts/risks from the owner. [Portability](portable-implementation-and-hardcoding-control.md) owns local/shared notation; [memory](memory-governance-and-session-boundary.md) owns applicability. Keep the message intelligible and within its evidence.
+[Minimize external copy](audience-surface-disclosure-control.md) without hiding relevant facts or risks from the owner. Respect [portable notation](portable-implementation-and-hardcoding-control.md) and [memory scope](memory-governance-and-session-boundary.md).

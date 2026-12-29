@@ -1,8 +1,8 @@
 # Design - Explanation and Presentation
 
 > **Parent Rule:** [../explanation-and-presentation.md](../explanation-and-presentation.md)
-> **Current Version:** 1.28
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 1.31
+> **Session:** withheld
 > **Full history:** [../changelog/explanation-and-presentation.changelog.md](../changelog/explanation-and-presentation.changelog.md)
 
 ---
@@ -28,7 +28,13 @@ Read-only, no-op and plan-only replies make their non-edit/non-execution state e
 
 Preserve each in-scope item and its disposition when the user requests the complete inventory. Priority may identify a recommended subset but must not silently replace the requested coverage. Combine useful overlapping items only while retaining traceable meaning and explaining the merge; existing coverage alone is not a dismissal reason.
 
+Honor requested group labels and subsets without treating a heading as a result. Keep each item addressable by its original number or name, its governing reason, and its own status on follow-up. For current work, show only outstanding active obligations (including blockers), or say there are none. Save the rest of the inventory for an explicit request. A specifically requested deferred item is context, not the next action; [Execution](execution-and-goal-frame.design.md) owns resumption. For independent alternatives, report each against the shared starting point and its own changes; a failure in one alternative cannot reopen work in another.
+
 Make the material needed action/decision, dependency and consequence easy to locate through content-fit grouping and selective emphasis. Keep the necessary evidence or limit beside it rather than burying the action after a long technical paragraph. No fixed headings, emphasis on every term or promise of color/underline/renderer effects that were not actually shown.
+
+[Execution](execution-and-goal-frame.design.md) decides whether a choice belongs to the user; [Safety](action-safety.design.md) sets the approval boundary. Presentation chooses the channel at the first point a reply is required. Use a dedicated prompt that captures the exact approval, otherwise open `AskUserQuestion` for a bounded choice when available. Do not announce the need to ask first. The user may see the dialog alone: include the decision, its scope and the consequence of each real option. For access, identify the target, method and limits without asking for credentials. If no interactive channel fits, put one direct question or required action before the supporting report.
+
+Do not prompt for status, checkable facts or an answer already given in scope. Reassess a material change of method, privilege or acceptance with the owning rule. Showing a dialog is not consent, and an answer cannot replace a required permission mechanism.
 
 ## Scope
 
@@ -104,3 +110,5 @@ Historical detail remains in changelog or backup/provenance surfaces, not as par
 ## Verification
 
 Release validation should confirm the parent runtime file exists at source root, has substantive body content, links to this design, links to its changelog, and matches the installed runtime copy when runtime install is in scope.
+
+For a blocked decision, check the first visible action, not just the quality of a drafted question. Contrast a dedicated approval, a bounded choice and a text-only request with already answered and locally checkable cases. A reader simulation is not a live dialog test.

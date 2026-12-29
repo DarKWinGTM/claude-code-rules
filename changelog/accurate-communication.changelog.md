@@ -1,14 +1,16 @@
 # Changelog - Accurate Communication Standard
 
 > **Parent Document:** [../accurate-communication.md](../accurate-communication.md)
-> **Current Version:** 2.47
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 2.49
+> **Session:** withheld
 ---
 
 ## Version History (Unified)
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 2.49 | 2026-12-29 | **[Separate actors from confirmed system progress](accurate-communication/v2.49-actors-and-system-progress.changelog.md#version-249)** | withheld |
+| 2.48 | 2026-12-21 | **[Compact evidence and action wording](accurate-communication/v2.48-behavior-preserving-compaction.changelog.md#version-248)** | withheld |
 | 2.47 | 2026-11-11 | **[Clarified lifecycle and operational reporting](#version-247)** | 08244912-a195-4926-84e6-8c202c667ba5 |
 | 2.46 | 2026-09-30 | **[Made actual action and final-state reporting explicit](#version-246)** | adda8afb-6edf-466b-add9-b9649b718e01 |
 | 2.45 | 2026-09-30 | **[Compacted evidence and capture wording](#version-245)** | adda8afb-6edf-466b-add9-b9649b718e01 |

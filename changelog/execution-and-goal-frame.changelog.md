@@ -1,8 +1,8 @@
 # Changelog - Execution and Goal Frame
 
 > **Parent Document:** [../execution-and-goal-frame.md](../execution-and-goal-frame.md)
-> **Current Version:** 1.42
-> **Session:** 10d553c2-05c0-41bc-af76-96be83d99cfe
+> **Current Version:** 1.46
+> **Session:** withheld
 
 ---
 
@@ -10,6 +10,10 @@
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 1.46 | 2026-12-21 | **[Compact scope, review and continuation guidance](execution-and-goal-frame/v1.46-behavior-preserving-compaction.changelog.md#version-146)** | withheld |
+| 1.45 | 2026-11-23 | **[Preserve selected behavior when choosing guards](execution-and-goal-frame/v1.45-artifact-preserving-guards.changelog.md#version-145)** | withheld |
+| 1.44 | 2026-11-22 | **[Honor withdrawn work and finish actionable obligations](#version-144)** | withheld |
+| 1.43 | 2026-11-22 | **[Carry selected commitments from discussion to closeout](#version-143)** | withheld |
 | 1.42 | 2026-11-15 | **[Discussion working memory before settled synthesis](#version-142)** | 10d553c2-05c0-41bc-af76-96be83d99cfe |
 | 1.41 | 2026-11-13 | **[Bounded refactor consent and material scope clarification](#version-141)** | 08244912-a195-4926-84e6-8c202c667ba5 |
 | 1.40 | 2026-11-11 | **[Clarified lifecycle and operational reporting](#version-140)** | 08244912-a195-4926-84e6-8c202c667ba5 |
@@ -58,6 +62,28 @@
 | | | Summary: Created `execution-and-goal-frame.md` as a body-sufficient merged runtime owner for discussion/execution mode selection, continuous execution, goal framing, and next-work boundaries in the compact 18-rule runtime set. | |
 
 ---
+
+<a id="version-144"></a>
+## Version 1.44: Honor withdrawn work and finish actionable obligations
+
+**Date:** 2026-11-22
+**Session:** withheld
+
+- Apply the latest explicit decision to each affected obligation before acting. Keep withdrawals and deferrals visible in the existing record so a stale plan or general continuation request cannot revive or bypass them; preserve unaffected selections.
+- Before closeout, return to still-selected implementation or verification that can proceed within the approved scope. Continue independent work and identify remaining blockers without claiming completion.
+- The focused continuity regression passed. In one isolated multi-turn fixture, a bare continuation request led to item 1 being written and verified, while withdrawn item 3 and previously verified items 2 and 4 remained unchanged. This is not proof of session reload or consistent model compliance.
+- Local user-level installation matched source bytes and modes for all 19 managed Rules and verified the ordered SHA-256/Git-blob manifest. Only this Rule and its manifest row changed in content; other-owner Rules entries were preserved. Publication remains pending.
+
+<a id="version-143"></a>
+## Version 1.43: Carry selected commitments from discussion to closeout
+
+**Date:** 2026-11-22
+**Session:** withheld
+
+- Compare a plan and start/resume scope with still-selected outcomes, constraints and proof from the existing discussion record and latest user direction. Do not treat a missing line in a recap as scope removal; preserve explicit changes and exclude unselected proposals.
+- Reconcile each selected obligation at closeout against actual results and matching evidence or an explicit unmet disposition. Retain passed proof and existing task, scope and approval ownership without new tracking or per-turn checklists.
+- Scoped source checks: four focused continuity tests passed; one synthetic case exercised carry-forward, proposal exclusion and mismatched-proof handling. These checks do not establish consistent model compliance.
+- Local user-level installation verified all 19 managed Rules against source bytes and modes, plus the ordered SHA-256/Git-blob manifest. Other-owner Rules entries were preserved. Session reload was not checked; repository publication remains separate.
 
 <a id="version-142"></a>
 ## Version 1.42: Discussion working memory before settled synthesis

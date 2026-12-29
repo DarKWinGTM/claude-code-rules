@@ -3,11 +3,11 @@
 ## 0) Document Control
 
 > **Parent Scope:** RULES System Design
-> **Current Version:** 10.84
-> **Session:** 10d553c2-05c0-41bc-af76-96be83d99cfe
+> **Current Version:** 10.87
+> **Session:** withheld
 > **Full history:** [../changelog/changelog.md](../changelog/changelog.md)
 > **Shard Directory:** [design/](design/)
-> **Selected Target:** v10.84 uses context-aware task records as user/assistant discussion memory; Tasks, Execution and workflow-continuity retain their existing owners, with preservation-first adoption, Main19 installation and scoped publication as separate proof gates
+> **Selected Target:** v10.87: ask for required decisions through the appropriate channel before reporting progress; keep status and follow-ups traceable.
 
 ---
 
@@ -15,7 +15,13 @@
 
 Define the active-state architecture for the RULES repository so it teaches one deterministic governance model and avoids accidental rule-poisoning through mixed authority signals.
 
-Selected `v10.84 / P152-02` makes ongoing discussion recoverable for the user and assistant through context-aware task records. [Tasks](phase-todo-artifact.design.md)1.41 owns proactive admission, meaningful topic/branch granularity and readable record boundaries; [Execution](execution-and-goal-frame.design.md)1.42 connects discussion continuity to that owner without changing settled-document synthesis. [Workflow continuity](../skills/workflow-continuity/design/workflow-continuity.design.md)1.2 supplies an adaptive procedure, not a fixed template, timer, tree or implementation permission. Material details, alternatives and open choices stay visible and retrievable; short self-contained exchanges need no task ceremony. Main19 membership and installers remain unchanged, while the two Rule bodies change. Existing enriched Skill content is preserved during selected adoption. [P152-02](../phase/phase-152-02-context-aware-discussion-continuity.md) owns source/interpretation, native adoption, installation and publication proof. No new Rule/Skill/backend/hook, automatic UI behavior or deterministic loss-prevention claim is selected.
+For `v10.87`, [Presentation 1.31](explanation-and-presentation.design.md) prompts first when a decision is required. Use the exact approval prompt, an available interactive choice or a direct text question as applicable. Reuse decisions within scope. [Execution](execution-and-goal-frame.design.md) and [Safety](action-safety.design.md) still decide when input or authorization is necessary.
+
+Retain the `v10.86` reporting contract. [Wording 2.49](accurate-communication.design.md) distinguishes who chose, approved or acted from the last confirmed system state. Presentation preserves the requested grouping and each item’s identity and status. A current-work answer is not a full inventory.
+
+Preserved `v10.85 / P073-27` applies the [compaction contract](design/runtime-compaction.design.md) to the [existing nineteen owners](design/runtime-architecture.design.md). Keep the complete decision at its owner, local triggers and consequences at consumers, and the guard, withdrawal and completion obligations of the working Execution baseline. The [phase](../phase/phase-073-27-behavior-preserving-runtime-compaction.md) separates written decisions, installation and publication. No chart, loader, Skill, plugin or context change.
+
+Preserved `v10.84 / P152-02` makes ongoing discussion recoverable for the user and assistant through context-aware task records. [Tasks](phase-todo-artifact.design.md)1.41 owns proactive admission, meaningful topic/branch granularity and readable record boundaries; [Execution](execution-and-goal-frame.design.md)1.42 connects discussion continuity to that owner without changing settled-document synthesis. [Workflow continuity](../skills/workflow-continuity/design/workflow-continuity.design.md)1.2 supplies an adaptive procedure, not a fixed template, timer, tree or implementation permission. Material details, alternatives and open choices stay visible and retrievable; short self-contained exchanges need no task ceremony. Main19 membership and installers remain unchanged, while the two Rule bodies change. Existing enriched Skill content is preserved during selected adoption. [P152-02](../phase/phase-152-02-context-aware-discussion-continuity.md) owns source/interpretation, native adoption, installation and publication proof. No new Rule/Skill/backend/hook, automatic UI behavior or deterministic loss-prevention claim is selected.
 
 Preserved `v10.83 / P152-01` develops the existing [Skill library](design/skill-library.design.md) to seven procedures: researched [maintainable-code design](../skills/designing-maintainable-code/design/designing-maintainable-code.design.md), goal-bound diagnosis and accepted-thread continuity, with the other four operational procedures preserved. Every existing/newly separated Skill owns its target/history inside its source directory; the shared design owns boundaries/catalog only. Runtime adoption preserves installed additions and omits source-only maintainer navigation; already-covered target semantics remain unchanged. [P152-01](../phase/phase-152-01-governed-skill-development-and-adoption.md) owns source/interpretation, selected Skill adoption, unchanged Main19 installation and scoped immutable publication proof. No Main Rule behavior/version change, new installer/sync service, Product refactor or measured performance/model benefit is selected.
 
@@ -154,7 +160,7 @@ Open the smallest shard that answers the question.
 - [repository-model.design.md](design/repository-model.design.md) — active surface roles and normalized documentation model
 - [runtime-architecture.design.md](design/runtime-architecture.design.md) — 19-rule runtime inventory and category view
 - [skill-library.design.md](design/skill-library.design.md) — six portable on-demand procedures, curation and source/deployment boundaries
-- [runtime-compaction.design.md](design/runtime-compaction.design.md) — unchanged compaction, mechanism preservation, additional disposition and source/install boundaries; v10.69 measurement history remains in changelog
+- [runtime-compaction.design.md](design/runtime-compaction.design.md) — same-owner compaction, mechanism preservation, additional disposition and source/install boundaries; v10.69 measurement history remains in changelog
 - [governance-contracts.design.md](design/governance-contracts.design.md) — metadata, sync order, startup, phase, rollover, and memory contracts
 - [installer-architecture.design.md](design/installer-architecture.design.md) — project-local Claude Code helper install contract, cleanup boundary, and verification model
 - [playground-architecture.design.md](design/playground-architecture.design.md) — governed playground family role, fact/observed/virtual separation, coverage model, and update flow

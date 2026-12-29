@@ -1,27 +1,27 @@
 # Goal Authoring and Route Support
-> **Current Version:** 1.5
-> **Design:** [design/goal-authoring-and-route-support.design.md](design/goal-authoring-and-route-support.design.md) v1.5
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 1.6
+> **Design:** [design/goal-authoring-and-route-support.design.md](design/goal-authoring-and-route-support.design.md) v1.6
+> **Session:** withheld
 > **Full history:** [changelog/goal-authoring-and-route-support.changelog.md](changelog/goal-authoring-and-route-support.changelog.md)
 
 ## Rule Statement
 
-**Core Principle: `/goal` owns outcome, completion proof, scope and hard guards. Construct it from checked context; route support is subordinate. Use `/plan` only for route overflow or explicit planning. Authoring cannot select execution/successors or weaken proof.**
+**Core Principle: `/goal` defines outcome, proof, scope and hard guards. Routes supply order, not extra objectives, execution authority or weaker proof.**
 
 พูดง่าย ๆ: `/goal` บอกว่าจะทำอะไรและอะไรนับว่าเสร็จ; route บอกลำดับที่จำเป็น ไม่สร้าง objective อีกอัน.
 
 ## Goal Construction and Sources
 
-A plain governed goal request warrants planning-depth resolution; no special “goal plan file” wording needed. [Execution](execution-and-goal-frame.md) selects direct continuation, candidates, one advisory `/goal`, clarification or none. Consume that posture, not promote candidates. Materially different directions remain prose until selected/sufficiently bounded.
+Give plain governed goal requests planning depth without special phrasing. Use [Execution’s selection](execution-and-goal-frame.md): continue, offer candidates, one advisory `/goal`, clarify or stop. Never promote a candidate. Keep divergent paths in prose until selected or sufficiently bounded.
 
-Read governed context only for materially repo-governed source-tree/phase/design, Runtime/doc/release/parity/proof or current-state/review work—not trivial unrelated tasks. Source in order:
+Read governed sources only for material repo work (tree, phase, design, Runtime, docs, release, parity, proof, state or review), in order:
 1. design: target and meaning of done
-2. phase/live tasks/TODO/checked implementation: applicable execution state
-3. changelog: version/release/current state when relevant
-4. Patch: meaningful before/after boundary
-5. README: user-facing/install/front-page state
+2. phase/tasks/TODO/checked implementation: execution state
+3. changelog: relevant version/release status
+4. Patch: material before/after
+5. README: public/install state
 
-Construct one bounded artifact from checked meaning:
+Build one bounded artifact:
 
 | Slot | Meaning |
 |---|---|
@@ -32,11 +32,11 @@ Construct one bounded artifact from checked meaning:
 | route prerequisites | state/access/identity/approval/deploy/restart/capability before dependent proof |
 | scope / keep constraints / stop bound | bounded change, protected behavior, useful runaway stop |
 
-Keep decision-changing slots only; simple goals need one direct check. Before emission/start, test each done point against scope, actual environment/capability/approval and observable proof. Reachability: `REACHABLE_NOW`, `REQUIRES_APPROVAL`, `REQUIRES_EXTERNAL_STATE_CHANGE`, `REQUIRES_USER_ACTION`, `UNAVAILABLE_WITH_CURRENT_CAPABILITY`, `NOT_APPLICABLE`.
+Keep only material slots. One check suits a simple goal. Before emission/start assess each done point against scope, environment, capability, approval and observable proof: `REACHABLE_NOW`, `REQUIRES_APPROVAL`, `REQUIRES_EXTERNAL_STATE_CHANGE`, `REQUIRES_USER_ACTION`, `UNAVAILABLE_WITH_CURRENT_CAPABILITY`, `NOT_APPLICABLE`.
 
-Consume execution's proof policy: “done/working/verify,” operational nouns and diagnostic/recovery/mutation capabilities do not select authenticated/live/deploy/install/restart proof for source/code work. Such proof is excluded/successor unless explicitly selected by user/authority. Selected terminal proof remains binding even if unavailable: preserve prerequisites/blocker, do not demote. Repair an infeasible assistant-inferred gate in the existing Goal/plan/tasks; difficulty/duration/remaining work alone is not infeasibility.
+Apply Execution’s source/non-live default. Generic completion language, operational nouns and capabilities alone never select live, authenticated, deploy, install or restart proof. Keep gates explicitly selected by the user or checked authority binding; show unmet prerequisites and blockers. Repair only infeasible inferred gates in the same Goal/plan/tasks. Effort, duration or remaining work alone is not infeasibility.
 
-An advisory `/goal` is not execution selection. Do not construct one from unresolved destructive/approval-sensitive/divergent work. Emit a copyable command only if required proof or a checked enabling route can become transcript-visible; already-selected unreachable proof may remain honestly blocked. Never shift required proof to a successor for closure.
+Advice grants no execution. No advisory `/goal` for unresolved destructive, approval-sensitive or divergent work. Emit a copyable command only if required proof or a checked enabling route can become transcript-visible. Selected unreachable proof stays blocked, never demoted.
 
 ## Smallest Sufficient Route
 
@@ -47,21 +47,21 @@ An advisory `/goal` is not execution selection. Do not construct one from unreso
 | complexity/continuation needs persistence | durable route-only file |
 | outcome-changing scope/gate unknown | one substantive work question, not routing labels |
 
-Order state/identity/access/approval/runtime prerequisites before dependent checks. Map each slice to output/gate/reachability, ending at selected Goal proof. Excluded/unselected successors do not block the route. Rechecking unchanged unmet prerequisites adds no signal. Repair drift with the Goal, not a second `/plan` objective or replacement Goal.
+Put state, identity, access, approval and runtime prerequisites first. Map each slice to output, gate and reachability through selected proof. Exclude optional successors. Do not recheck unchanged blockers or replace a drifting Goal; repair in place.
 
-Reasoning, bounded helpers, test/log triage and check ordering support authoring only when useful; they are not authority/proof. Main owns synthesis; [routing](worker-routing-and-context.md) selects support.
+Main synthesizes. Use [helpers](worker-routing-and-context.md), analysis, test/log triage or check ordering only where useful, never as authority or proof.
 
 ### Durable Plan-reference lifecycle
 
-`Plan reference` requires a checked existing route-only file or one successfully written/verified in this flow. Never emit an intention/draft/unwritten path; surface the blocker. If safe writing/verification is possible, perform it without save-plan confirmation or asking the user to invoke `/goal` again.
+`Plan reference` requires a verified route-only file. Check an existing one or safely write and verify it now, without save confirmation or another `/goal` invocation. Report blockers; never cite a draft or unwritten path.
 
-Keep route goal-centric first. `/plan` is overflow for meaningful sequence/task/phase/owner/proof detail or explicit standalone planning, not the default second command. `/goal` retains outcome/done/proof/scope/guards; `/plan` sequence/order. Route/helper/plan completion cannot close an objective.
+Use `/plan` only for explicit planning or meaningful sequence, task, phase, owner or proof overflow. Keep the outcome and gate in `/goal`. Completing routes, helpers or plans never proves the objective.
 
 ## Authoring Stop and Exact Artifact
 
-Authoring-only stops at Goal plus subordinate route unless execution is separately selected/clearly implied. Do not execute or append `Subagent-Driven`/`Inline Execution` menus; retain routing labels only when discussing their literal workflow.
+Stop at Goal and route unless execution is selected or clearly implied. No `Subagent-Driven`/`Inline Execution` menu. Use routing labels only to discuss their workflow.
 
-Use the dominant exchange language unless changed explicitly. Keep `/goal`, paths, versions, identifiers/query parameters exact; translating the wrapper alone is insufficient. [Presentation](explanation-and-presentation.md) renders, not promotes, the artifact.
+Use the dominant language throughout unless explicitly directed otherwise, not just in the wrapper. Keep `/goal`, paths, versions, identifiers and query parameters exact. [Presentation](explanation-and-presentation.md) renders without promoting.
 
 With verified durable support, emit one copyable artifact in this order:
 ```text
@@ -69,18 +69,18 @@ With verified durable support, emit one copyable artifact in this order:
 Plan reference: <exact route-only plan path>
 ```
 
-Without a verified file, omit `Plan reference`. Include layer/prerequisite distinctions only when material. Wrapper prose cannot be the sole durable pointer outside the artifact.
+Omit `Plan reference` without a verified file. Never leave the only durable pointer in wrapper prose.
 
 ## Trigger Dispatch and Boundaries
 
-- governed goal → checked construction/smallest route, no special syntax
-- source/code done → reachable observable proof; preserve selected terminal gate
-- durable route → write/verify before `/goal` then `Plan reference:`
-- authoring only → stop at artifact, no execution menu
-- selected route overflow → `/plan`, not a new objective
+- governed goal → smallest checked route
+- source → observable proof at the selected gate
+- durable route → verify, then `/goal` followed by `Plan reference:`
+- authoring → artifact only
+- overflow → `/plan` for order only
 
-No fake reference, heavy sourcing/durable plan for trivial work, candidate promotion for routing convenience or weaker proof as completion.
+No heavy sourcing or durable plan for trivial work. Convenience cannot select a candidate or weaken proof.
 
 ## Integration
 
-[Execution](execution-and-goal-frame.md) selects decisions/closure; [tasks/phases](phase-todo-artifact.md) admit structure; [accurate wording](accurate-communication.md)/[presentation](explanation-and-presentation.md) render proof faithfully.
+[Tasks](phase-todo-artifact.md) admit structure; [wording](accurate-communication.md) preserves proof strength.

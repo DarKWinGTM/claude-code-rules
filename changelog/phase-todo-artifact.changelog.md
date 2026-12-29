@@ -1,8 +1,8 @@
 # Changelog - Phase, TODO, and Artifact Initiation
 
 > **Parent Document:** [../phase-todo-artifact.md](../phase-todo-artifact.md)
-> **Current Version:** 1.41
-> **Session:** 10d553c2-05c0-41bc-af76-96be83d99cfe
+> **Current Version:** 1.42
+> **Session:** withheld
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 1.42 | 2026-12-21 | **[Compact phase and task handoffs](phase-todo-artifact/v1.42-behavior-preserving-compaction.changelog.md#version-142)** | withheld |
 | 1.41 | 2026-11-15 | **[Context-aware discussion continuity and user-visible topic memory](#version-141)** | 10d553c2-05c0-41bc-af76-96be83d99cfe |
 | 1.40 | 2026-11-11 | **[Clarified lifecycle and operational reporting](#version-140)** | 08244912-a195-4926-84e6-8c202c667ba5 |
 | 1.39 | 2026-10-16 | **[Separated task-local docs handoff from final reconciliation closure](#version-139)** | 4a8d9ac0-ecf9-40c4-961e-634583157b6c |

@@ -1,8 +1,8 @@
 # Design - Communication Register
 
 > **Parent Rule:** [../communication-register.md](../communication-register.md)
-> **Current Version:** 1.30
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 1.31
+> **Session:** withheld
 > **Full history:** [../changelog/communication-register.changelog.md](../changelog/communication-register.changelog.md)
 
 ---

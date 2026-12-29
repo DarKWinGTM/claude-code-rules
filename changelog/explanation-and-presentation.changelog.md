@@ -1,14 +1,17 @@
 # Changelog - Explanation and Presentation
 
 > **Parent Document:** [../explanation-and-presentation.md](../explanation-and-presentation.md)
-> **Current Version:** 1.28
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5
+> **Current Version:** 1.31
+> **Session:** withheld
 ---
 
 ## Version History (Unified)
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 1.31 | 2026-12-29 | **[Ask through the applicable channel before reporting](explanation-and-presentation/v1.31-interactive-decisions.changelog.md#version-131)** | withheld |
+| 1.30 | 2026-12-29 | **[Keep item status traceable across follow-ups](explanation-and-presentation/v1.30-traceable-status.changelog.md#version-130)** | withheld |
+| 1.29 | 2026-12-21 | **[Compact explanation and delivery guidance](explanation-and-presentation/v1.29-behavior-preserving-compaction.changelog.md#version-129)** | withheld |
 | 1.28 | 2026-11-11 | **[Clarified lifecycle and operational reporting](#version-128)** | 08244912-a195-4926-84e6-8c202c667ba5 |
 | 1.27 | 2026-10-25 | **[Preserved complete inventories and visible needed action](#version-127)** | 8176a2ea-c50d-48aa-9367-d0328016f821 |
 | 1.26 | 2026-09-30 | **[Put current execution outcomes before reporting detail](#version-126)** | adda8afb-6edf-466b-add9-b9649b718e01 |

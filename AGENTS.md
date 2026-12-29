@@ -4,7 +4,7 @@
 
 - [README.md](README.md) covers capabilities and installation; [CLAUDE.md](CLAUDE.md) defines source-first maintainer closeout. Work in the selected source repository and preserve unrelated working state.
 - Root Runtime Rules own behavior. [design/design.md](design/design.md) maps target contracts; [diagram/STRUCTURE.md](diagram/STRUCTURE.md) maps structure. Changelog owns versions/history; phase and TODO own execution, not target truth.
-- [skills/](skills/) contains six source-only procedures and linked references. Personal Skills and plugin packages are independent owners. [script/](script/) contains repository checks and the existing Main19 installers; neither Skills nor this file belongs to that install payload.
+- [skills/](skills/) contains seven source-only procedures and linked references. Personal Skills and plugin packages are independent owners. [script/](script/) contains repository checks and the existing Main19 installers; neither Skills nor this file belongs to that install payload.
 
 ## Code Review Rules
 

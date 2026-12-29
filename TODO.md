@@ -1,8 +1,8 @@
 # Claude Code Rules - TODO
 
-> **Last Updated:** 2026-11-15
-> **Current Release:** v10.84 published/latest; source/procedure, selected native adoption, Main19 installation and fresh-public payload verified
-> **Active Wave:** P152-02 technical delivery verified; native-board closure readback unverified, no successor selected; RAM/OOM Task32 remains paused
+> **Last Updated:** 2026-12-29
+> **Current Release:** v10.84 was the last verified publication before the v10.87 source snapshot.
+> **Active Wave:** Main v10.87 publication includes v10.85–10.86 and Execution1.43–1.46. P152-02 native-board closure readback remains unverified; RAM/OOM Task32 remains paused.
 > **History:** [2026-08-10 movement](todo/history/2026-08-10.md); [2026-08-09 movement](todo/history/2026-08-09.md); [2026-08-09 pre-rollover snapshot](todo/history/2026-08-09-pre-rollover-TODO.md); [earlier history](todo/history/)
 > **Done Detail:** [rules release closeouts](todo/done/rules-release-closeouts.md); [todo/done/](todo/done/)
 
@@ -10,12 +10,21 @@
 
 ## Active / In Progress
 
+- [ ] **[Main v10.87 publication](changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087):** Include the [Execution1.45 guard clarification](changelog/execution-and-goal-frame/v1.45-artifact-preserving-guards.changelog.md#version-145), retaining Execution1.43–1.44 in 1.46. Check the scoped source, installation, public payload, branch, annotated tag and GitHub Release before recording completion. Exclude local identifiers, Skills and plugin changes.
 - [ ] **P152-02 administrative closure readback:** source/procedure, installed payloads, immutable v10.84 Release and separate receipt publication passed. Task10 completion update returned success, but immediate TaskGet reported `Task not found` and TaskList reported `No tasks found`; persisted final status/continued visibility is unverified, not a proved cleanup/deletion mechanism. No board recreation/reset or unchanged retry. Resume only through the supported original-record/status owner or checked lifecycle evidence. [Scoped limit](phase/phase-152-02-context-aware-discussion-continuity.md#native-board-administrative-readback-limit); completed technical gates remain closed.
 RAM/OOM Task32 stays paused. P073-26, P152-01 and earlier immutable-tag receipts remain closed provenance; the current wave does not rewrite them.
 
 Earlier MCI corrective/enrichment gates and P073-18 Main remain closed; they are not part of P073-25. Earlier settings evidence and the prior internal-agent restriction violation remain separately unresolved; this release does not authorize restoration or model validation.
 
 ## Recently Completed
+
+- [x] **[v10.87 local decision prompts](changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087):** Presentation 1.31 asks for a required choice before reporting. Runtime checks and Main19 installation parity passed; no live dialog test or publication.
+- [x] **[v10.86 local reporting update](changelog/changelog/v10.86-status-and-item-reporting.changelog.md#version-1086):** Wording 2.49 separates approval, submission and system state. Presentation 1.30 keeps items traceable without resuming deferred work. All 53 Runtime checks passed; the existing user installation matched Main19 and the ordered manifest. No new phase, session reload or Main publication.
+- [x] **[P073-27 / v10.85 local delivery](phase/phase-073-27-behavior-preserving-runtime-compaction.md):** Shortened seven Rules without changing the decisions in the paired cases. Main19 fell from 183,298 to 168,121 characters. Verified the existing user installation against all 19 source files and the manifest. Design, history and README distinguish this candidate from published v10.84. Publication was not selected.
+
+- [x] **Execution1.44 / local delivery:** The [Rule](execution-and-goal-frame.md) keeps withdrawn work out of execution and returns to actionable, still-selected work before closeout. The focused continuity test and one isolated multi-turn file scenario passed; all 19 installed Rules and the ordered manifest matched source. Session reload and repeat compliance were not verified. [Design](design/execution-and-goal-frame.design.md#operational-clarification), [change record](changelog/execution-and-goal-frame.changelog.md#version-144).
+
+- [x] **Execution1.43 / local delivery:** The [Rule](execution-and-goal-frame.md) carries still-selected commitments into Plan/resume and checks each against matching evidence at closeout. Four focused tests and one synthetic case passed; all 19 managed local Rules and the ordered manifest matched source. Session reload and native multi-turn behavior were not verified. [Design](design/execution-and-goal-frame.design.md#operational-clarification), [change record](changelog/execution-and-goal-frame.changelog.md#version-143).
 
 - [x] **P152-02 / v10.84 technical delivery:** Tasks1.41/Execution1.42 and workflow1.2 preserve readable user/assistant discussion memory through context-aware records without granting implementation approval. Node82/82, Linux installer fixtures, full-draft interpretations and actual task8 readback passed; baseline also supported expected actions, so no causal benefit is claimed. Enriched-preserving native patch/readback and actual Main19/ordered-manifest bytes/modes passed with other-owner/global preservation. Exact20-path source `2c05f484b716370d7cfa33a3478513b740d18b02`, immutable annotated `v10.84`, atomic non-force publication, latest [Release](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/v10.84) and64-path fresh-public source bytes/Git modes are verified. Separate receipt publication/public readback also passed without retagging; final native-board closure is the narrow unverified administrative item above. Unrelated diagram/plugin/support state stays preserved/unpublished. [Phase proof/receipt](phase/phase-152-02-context-aware-discussion-continuity.md#publication-and-final-receipt), [history](changelog/changelog/v10.84-context-aware-discussion-continuity.changelog.md). No successor, deterministic retention, full-session reload, native Windows or whole-project claim.
 

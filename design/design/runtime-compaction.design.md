@@ -1,8 +1,8 @@
 # Proportionate Runtime Compaction - RULES System Design
 
 > **Parent Design:** [../design.md](../design.md)
-> **Current Version:** 10.80
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5 (2026-11-11)
+> **Current Version:** 10.85
+> **Session:** withheld
 > **Full history:** [../../changelog/changelog.md](../../changelog/changelog.md)
 > **Status:** Active target-state shard; source, installation and publication proof belong to the selected execution slice
 
@@ -13,6 +13,8 @@ Keep the ordered 19 body-sufficient Main Runtime Rules while reducing repeated d
 One mechanism has one complete canonical runtime owner. Consumers retain activation, local consequences, necessary synchronized literals/order, and handoff—not another full policy. Runtime roots must remain independently useful behavior contracts rather than metadata/pointers. Preserve role boundaries, force/approval semantics, registries, exception branches, representation contracts, and evidence levels; reducing characters alone does not prove semantic preservation.
 
 Global and project CLAUDE.md, reasoning frameworks, output styles, shared-board rules, unrelated plugin state, and Product behavior remain outside the compaction target. Token UI reports are observations for their capture scope; Unicode characters, UTF-8 bytes, and provider tokens are separate measures.
+
+Compare against the working source, including unpublished obligations, not the last release. Shorten only where priority, prerequisites, stop/recovery, proof and user-visible behavior survive. Keep the original clause if a branch becomes ambiguous. A warning threshold is a measurement reference, never a reason to drop behavior.
 
 ## Selected Mechanism Owners
 

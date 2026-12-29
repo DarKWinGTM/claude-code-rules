@@ -188,6 +188,15 @@ test('material next actions are visible without rigid templates or invented rend
   requiresClause(presentation, /Do not promise color, underline or other renderer effects that were not actually shown/);
 });
 
+test('a required user decision prompts first through the applicable channel', () => {
+  const decision = presentation.split('### Decision-ready recommendation')[1]?.split('\n## ')[0] ?? '';
+  requiresClause(decision, /(?:Execution|Safety)[^.]*requires a user decision[^.]*first user-facing action[^.]*request/i);
+  requiresClause(decision, /dedicated approval prompt[^.]*exact decision\. Otherwise[^.]*bounded choice[^.]*open `AskUserQuestion` immediately when available/i);
+  requiresClause(decision, /answerable on its own[^.]*target, method and limits/i);
+  requiresClause(decision, /no suitable interactive channel[^.]*lead with one explicit question or required user action/i);
+  requiresClause(decision, /none of these channels grants authority[^\n]*reuse answers within scope[^.]*never solicit secrets/i);
+});
+
 test('tentative user methods stay distinct from binding constraints and technical facts', () => {
   const premise = execution.split('### Premise and completed-baseline protection')[1]?.split('### Architecture-bearing action')[0];
   assert.ok(premise, 'the existing premise owner must remain active');
@@ -282,6 +291,24 @@ test('artifact placement follows required lifetime rather than temporary path na
   requiresClause(coding, /project[\s\S]*`\.tmp\/`[\s\S]*not[\s\S]*durability/i);
   requiresClause(coding, /missing[\s\S]*approved baseline[\s\S]*not[\s\S]*invent/i);
   requiresClause(intake, /capture[\s\S]*required lifetime[\s\S]*coding-discipline/i);
+});
+
+test('action reporting distinguishes supported decisions from system progress', () => {
+  const boundary = source('accurate-communication.md').split('### Action-reporting boundary')[1]?.split('### Migration lifecycle')[0] ?? '';
+  requiresClause(boundary, /(?:approval|approv\w*)[^.\n]*(?:does not|doesn’t|not necessarily|≠)[^.\n]*(?:send|sent|submit|perform|act\b)/i);
+  requiresClause(boundary, /(?:explain|describe|state)[^.\n]*wait[^.\n]*plain (?:language|terms)/i);
+  requiresClause(boundary, /queued[^.\n]*(?:not|≠|isn’t)[^.\n]*processing/i);
+  requiresClause(boundary, /pending[^.\n]*(?:not|no proof|neither)[^.\n]*(?:user decision|approval|user action)/i);
+});
+
+test('regrouping preserves item references and keeps deferred work out of the active answer', () => {
+  const groups = presentation.split('## Structure by Purpose')[1]?.split('### Context')[0] ?? '';
+  const progress = presentation.split('### Progress snapshots')[1]?.split('### Decision-ready')[0] ?? '';
+  requiresClause(groups, /regroup[^\n]*requested (?:name|label)[^\n]*(?:number|identifier)[^\n]*(?:reason|rationale)[^\n]*(?:status|disposition)/i);
+  requiresClause(progress, /(?:remains|left to do)[^\n]*only (?:active|current)[^\n]*(?:none|nothing)/i);
+  requiresClause(progress, /(?:omit|leave out)[^.\n]*(?:other|inactive)[^.\n]*(?:asked|requested)/i);
+  requiresClause(progress, /independent (?:cases|alternatives)[^.\n]*(?:starting point|baseline)[^.\n]*(?:not|never)[^.\n]*(?:result|outcome)/i);
+  requiresClause(progress, /deferred[^\n]*(?:not|outside)[^\n]*(?:next|active|queue)/i);
 });
 
 const runtimeFiles = source('script/setup-claude-code-rules.sh')

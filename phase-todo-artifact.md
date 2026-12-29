@@ -1,19 +1,19 @@
 # Phase, TODO, and Artifact Initiation
-> **Current Version:** 1.41
-> **Design:** [design/phase-todo-artifact.design.md](design/phase-todo-artifact.design.md) v1.41
-> **Session:** 10d553c2-05c0-41bc-af76-96be83d99cfe
+> **Current Version:** 1.42
+> **Design:** [design/phase-todo-artifact.design.md](design/phase-todo-artifact.design.md) v1.42
+> **Session:** withheld
 > **Full history:** [changelog/phase-todo-artifact.changelog.md](changelog/phase-todo-artifact.changelog.md)
 > **Absorbed:** artifact-initiation-control v1.9, phase-implementation v2.35, todo-standards v2.28
 
 ## Rule Statement
 
-**Core Principle: Activate artifacts, phases and live tasks for real ownership, continuity or output needs. Preserve user-visible discussion memory and track bounded execution outcomes, not commands/files/helpers. Keep granularity contextual, lineage and selected proof intact, and durable/live state readable. Findings and available helpers do not recursively authorize work.**
+**Core Principle: Open artifacts, phases and tasks for real ownership, continuity or outputs. Keep discussion memory visible, execution grouped by outcome, lineage and proof intact. Neither findings nor available helpers authorize work.**
 
 พูดง่าย ๆ: หลายคำสั่งเป็นงานเดียวได้; เปิดเอกสาร/task/phaseเมื่อมีหน้าที่จริง และจบตามผลลัพธ์ที่เลือก.
 
 ## Part A — Artifact Startup and Ownership
 
-Before meaningful governed work classify relevant surfaces `use existing`, `create now`, `ask now`, `not required`; live tasks `initialize now`/`not required`. Light exploration may precede, target planning/staged rollout/durable decomposition/Patch review may not. One checked outcome/owner decision discharges non-triggered surfaces together, not one ritual per missing artifact. Reuse owners; clarify only material ownership/scope/workflow/approval. Revisit changed posture only. Retrospective artifacts are repair; `trivial`/cleanup/`not required` never permits removal.
+Before meaningful governed work classify artifacts `use existing`, `create now`, `ask now` or `not required`; live tasks `initialize now` or `not required`. Light exploration may precede, not target planning, staging, durable decomposition or Patch review. Reuse owners; one outcome/owner check covers non-triggers. Clarify only material ownership, scope, workflow or approval. Revisit changes only. Late artifacts are repair. Neither `trivial`, cleanup nor `not required` permits removal.
 
 Default order: design → diagram when triggered → changelog → TODO → phase → Patch.
 
@@ -27,13 +27,13 @@ Default order: design → diagram when triggered → changelog → TODO → phas
 | phase | independent stages/dependencies/approval/proof/rollback, rollout/multi-owner integration or explicit request—not individual helpers/files |
 | Patch | before/after review/rollback boundary adds real value or user requests it—not ordinary edits/greenfield by reflex |
 
-When Patch is `create now`, capture one UTC instant to seconds and derive filename plus `Created At` from that value. Follow [document-governance.md](document-governance.md)'s exact grammar/evidence; create exclusively, fail on collision, no overwrite/suffix fallback. Revisions/moves preserve original creation identity. Emergency startup exception belongs to action safety: only smallest safe reversible containment/diagnosis when delay materially increases harm, with normal recording resumed immediately.
+For a new Patch derive name and `Created At` from one UTC instant to seconds. Follow [governance](document-governance.md) grammar/evidence. Create exclusively; fail on collision without overwrite or suffix. Preserve creation identity on revision or move. Only [Safety](action-safety.md) permits minimal reversible containment/diagnosis first if delay materially increases harm. Resume recording immediately.
 
 ### Touched artifact pressure
 
-When touched density/God pressure materially affects selected work beyond safe local repair, use its owner: active design shards; same-chain `changelog/<chain>/v*.changelog.md`; inactive history `changelog/done/`; TODO/phase history/done; God Phase lineage; God Patch review family. No changelog fallback. Clear ownership permits reuse/create, ambiguity needs a bounded question; unrelated pressure stays advisory. `create now` does not imply new major; outputs/gates, not helper counts, earn slices.
+For material overload beyond safe local repair use active design shards, same-chain `changelog/<chain>/v*.changelog.md` (inactive `changelog/done/`, no fallback), TODO/phase history or done, God Phase lineage or God Patch review family. Reuse or create with clear ownership; ask narrowly if ambiguous. Unrelated pressure stays advisory. `create now` does not imply a major. Split for outputs or gates, not helpers.
 
-State lightweight/governed posture and unresolved gate only when it changes continuation. [document-integrity.md](document-integrity.md) owns preservation, rollover and no-loss proof.
+Report posture and unresolved gates only if continuation changes. [Integrity](document-integrity.md) governs lossless rollover.
 
 ### Governed-chain startup
 
@@ -45,11 +45,11 @@ Before append/split/normalize design/changelog, apply the document owner and rec
 - `example_basis` (observed/extracted/selected/equivalence when used)
 - `integrity_updates` (map/backlinks/version/orphan prevention)
 
-Do not infer nested detail from a filename or append merely because no shard exists. Resolve authority ambiguity before growth; do not restate the whole chain contract.
+Resolve authority before growth. Neither infer children from filenames nor append for lack of shards. Do not restate chain policy.
 
 ## Part B — Phase Execution and Lineage
 
-Phases are for selected real staging/rollout/dependency/approval/proof/rollback/owner boundaries, not one same-owner outcome plus focused tests or filler stages. Active navigation is mandatory bodyful `phase/SUMMARY.md` → active child files; live execution never resides inside Patch artifacts. Daily movement is `phase/history/YYYY-MM-DD*.md`; completed detail is inactive `phase/done/`, reachable through active references.
+Do not stage one owner’s outcome plus focused tests. Require a substantive `phase/SUMMARY.md` linking active children; never execute from Patch. Daily movement goes to `phase/history/YYYY-MM-DD*.md`, completed detail to inactive `phase/done/` with active links.
 
 Forward-valid paths: `phase/phase-NNN-*.md`, `phase/phase-NNN-NN-*.md`, `phase/phase-NNN-NN-NN-*.md`. Major `NNN`, subphase `NNN-NN`, nested child `NNN-NN-NN`; observed `NNN-NNa` is legacy-only; deeper hybrid `NNN-NN-NNb` is not forward-valid unless later doctrine explicitly normalizes it.
 
@@ -60,77 +60,77 @@ Forward-valid paths: `phase/phase-NNN-*.md`, `phase/phase-NNN-NN-*.md`, `phase/p
 3. **New major third** only when checked current/child fit fails and a distinct top-level capability/output/rollout/proof-release/rollback family exists; record failed earlier bases.
 4. Ask/record governing basis only when several lineages remain materially plausible.
 
-A new file, completed phase, continued task, fresh concern or milestone is not a lineage break. Topic similarity alone does not prove child fit: shared meaning, immediate lineage and bounded rollout must match.
+Files, completed phases, continued tasks, concerns and milestones do not break lineage. Child fit requires shared meaning, immediate lineage and bounded rollout, not topic alone.
 
-A God Phase mixes independent primary goals/unrelated outputs/gates/rollback or design/changelog/TODO/Patch roles. Repair via the same lineage gate, update navigation/tasks, preserve legacy history and block closeout until touched pressure is repaired or visibly planned.
+A God Phase mixes independent primary goals/unrelated outputs/gates/rollback or design/changelog/TODO/Patch roles. Apply the same lineage order, update navigation/tasks, preserve history and block closeout until repaired or visibly planned.
 
 ### Design-to-phase synthesis and coverage
 
-`/phase` consumes normalized design/Patch review, never owns target truth. Derive outcome stages from dependencies/risk/rollout/output/proof; update selected summary/children/live tasks. Keep setup/edit/check/correction under one gate, not phases per helper/facade/file. Helpers stay subordinate; Main integrates source.
+Derive `/phase` stages from normalized design/Patch review, dependencies, risk, rollout, output and proof. Update summary, children and tasks, not target truth. Group setup through correction under one gate. Helpers stay subordinate; Main integrates source.
 
-Capture selected behavior/invariants/failures/state-dependencies/acceptance/exclusions compactly in phase/tasks. `not started`/`implemented` are intermediate; final dispositions are `verified`, `deferred`, `blocked`, `not applicable`, `out of scope`. Preserve pending durability/recovery/retry/idempotency/rollback rather than close on headline output.
+Record selected behavior, invariants, failures, state, dependencies, acceptance and exclusions compactly. `not started` and `implemented` are intermediate. Resolve each as `verified`, `deferred`, `blocked`, `not applicable` or `out of scope`. Keep durability, recovery, retry, idempotency and rollback obligations visible.
 
 ### Summary, child and reference roles
 
-Summary owns compact context/target/risk/dependencies/roadmap, active/latest-completed visibility, lineage/design/Patch links, handoffs/TODO/changelog, end-to-end proof and rollback. Active children identify summary/ID/status/design/local TODO-changelog and own objective/why/output/gate/entry/exclusions, semantics, affected artifacts/checklist, local proof/containment and relevant governed next state. Coding exits show `Development Verification / TestKit Coverage` or equivalent. Refer detailed history to history/done, not overloaded active bodies.
+Summary: context, target, risk, dependencies, roadmap, active/latest-completed slices, lineage, design/Patch links, handoffs, TODO, changelog, end-to-end proof and rollback. Children: summary, ID, status, design, local TODO/changelog, objective and why, output, gate, entry, exclusions, semantics, affected artifacts, checklist, proof, containment and next state. Coding exits include `Development Verification / TestKit Coverage` or equivalent. Route history to history/done.
 
-Evidence-supported roadmap entries name goal/output/gate/dependencies/deliverables and posture: `active`, `selected`, `implied-unblocked`, `proposal`, `blocked`, `needs-approval`, `none opened`. Visibility selects no execution; [execution](execution-and-goal-frame.md) owns continuation, goal-authoring construction.
+Ground roadmap entries in evidence: goal, output, gate, dependencies, deliverables and posture (`active`, `selected`, `implied-unblocked`, `proposal`, `blocked`, `needs-approval`, `none opened`). Visibility grants no execution. [Execution](execution-and-goal-frame.md) decides continuation.
 
-Summary/Patch-derived children use exact timestamped `Patch References`, not ID/index/basename/wildcard guesses; `none` only when unnecessary. Closeout reports behavior/impact, matching proof/limits, semantic dispositions and actual next-phase state, not counts.
+Summary and Patch-derived children use exact timestamped `Patch References`, never guessed IDs, indexes, basenames or wildcards. Use `none` only if unnecessary. Close with impact, proof, limits, dispositions and actual next phase state, not counts.
 
 ## Part C — Durable TODO and Live Tasks
 
-`TODO.md` indexes durable active/deferred work, release/wave context and brief completed highlights with reachable history/done. It is not version authority/live board/roadmap/release timeline/log. Changelog owns version detail, phase stage detail; live tasks coordinate outcomes without replacing persistence.
+`TODO.md` indexes durable active/deferred work, release context and highlights linked to history/done. Changelog owns versions, phase owns stages. TODO is not a timeline, log, roadmap or live board. Tasks coordinate, not replace persistence.
 
-Admit tasks for meaningful discussion continuity, multiple outcomes/gates, phase work, material handoff or explicit request—not command/file counts or implementation plus focused test. Keep one execution outcome together unless owner/approval/rollback/proof/resume differs; discussion granularity follows useful topic continuity below. Keep ordered substeps, selections, changes, actual checks/evidence and remainder where relevant, in the working language; honor Thai checklist requests. Checkpoint real continuation risk, not each command/finding/helper.
+Apply the startup triggers, including meaningful discussion, multiple outcomes or gates, phase work, material handoffs or explicit requests, not command counts. Keep implementation and focused checks together unless owner, approval, rollback, proof or resume differs. Record relevant ordered steps, selections, changes, actual checks, evidence and remainder in the working language; honor Thai checklist requests. Checkpoint continuation risk, not every action.
 
 ### Discussion continuity
 
-Use the Task List as shared working memory that helps the user and assistant remember evolving threads. Proactively create or update fitting task records when accumulated detail, concurrent topics or branching questions make continuity fragile. Assess meaning and revisit value, not a fixed template, turn count or schedule. A short self-contained exchange need not create a task; flexibility is not permission to omit substantial discussion until it is settled or near compaction.
+Use the Task List to help the user and assistant remember evolving threads. Proactively create or update tasks when accumulating detail, concurrent topics or branches threaten continuity. Judge revisit value, not a fixed template, turn count or schedule. Skip ceremony for short self-contained exchanges. Never postpone substantial capture until settlement or compaction.
 
-Reuse the relevant topic record; separate an independently revisitable branch when that improves recall, not to impose a tree or one task per message. Preserve substantive requirements, alternatives, reasons, contract details and open questions with their actual decision/proposal/assumption/revised status. Incorporate new material without losing valid prior detail. Meaningful names and readable descriptions should help the user find where to return, without a dashboard or repeated progress feed. Do not copy the transcript or private internal reasoning.
+Reuse topic records. Separate an independently revisitable branch when that improves recall, not to impose a tree or one task per message. Preserve substantive requirements, alternatives, reasons, contract details and open questions as decided, proposed, assumed or revised. Update without losing valid detail. Use searchable names and readable descriptions, not dashboards, progress feeds, transcripts or private reasoning.
 
-Keep continuation-critical content in readable records returned by the supported read path, not only metadata without checked recovery. At meaningful continuity boundaries verify substantive readback, not an update acknowledgment alone. After compaction or returning to a branch, read relevant record contents rather than titles only. If tools or readback are unavailable, state the limitation without inventing persistence, resetting/recreating records or adding a backend; continue useful discussion where possible.
+Keep critical content readable through the supported path, not only unchecked metadata. Verify substantive readback at meaningful continuity boundaries; acknowledgment is insufficient. After compaction or returning to a branch read contents, not titles. If unavailable, disclose limits and continue useful discussion where possible. Never invent persistence, reset/recreate records or add a backend.
 
-Recording a topic does not authorize implementation or select every option; topic links are not execution dependencies. Use supported lifecycle fields and preserve tentative/paused meaning in the content. Close at the selected discussion boundary, not after each answer. Task state is not a retention or completeness guarantee. Selected docs synthesis belongs at the governed design owner; safety, privacy and existing board ownership remain binding.
+Recording does not authorize implementation or select options; topic links are not execution dependencies. Use supported lifecycle fields, keep tentative/paused meaning visible and close at the discussion boundary, not each reply. Status is no retention or completeness guarantee. Preserve safety, privacy and board ownership. Synthesize selected docs at the design owner.
 
 ### Phase-linked task lifecycle
 
-- inspect current phase and execute selected current work before unselected later phases; subject/description keeps phase/goal linkage when applicable
-- shape by accepted output/gate; separate implementation/proof/governance only for real acceptance/owner/resume distinctions
-- merge required same-owner corrective findings into current task; leave optional cleanup/successors unselected
-- mark `in_progress` before work and `completed` promptly only when its bounded gate is actually satisfied
-- preserve selected semantic/proof coverage and material verification tasks, including blocked state/resume when required capability is unavailable
-- review selected obligations at execution's start/resume/change/closeout boundaries; reconcile done/remaining/blocked state in the existing record, not new tasks/checklists per command
-- discover next work from tasks → active phase/SUMMARY → compact TODO → checked implementation; history/done through active references only
+- inspect current phase first; keep applicable phase/goal links in subject or description; do not jump to unselected phases
+- group by output and gate; split proof or governance only for distinct acceptance, owner or resume
+- fold required same-owner fixes into the task, not optional cleanup or successors
+- mark `in_progress` before work; `completed` promptly only after the gate passes
+- preserve selected semantics, proof coverage and material verification tasks; record unavailable capabilities, blockers and resume conditions
+- reconcile selected work done, remaining and blocked at Execution boundaries (start/resume, changes, closeout) in the existing record
+- discover work via tasks → active phase/SUMMARY → compact TODO → checked implementation; history/done only by active reference
 
-Consume execution's proof-selection policy rather than reconstruct it: close satisfied source/non-live tasks before optional live/rendered observation, which stays excluded/advisory without a task until selected. If preflight repairs an infeasible assistant-inferred Goal/plan point, remove that accidental blocker immediately and retain completed proof; explicitly selected live proof remains blocked with its enabling condition under `NO_RETRY_UNTIL_CHANGE`. Do not silently demote required proof or leave optional proof blocking the current family.
+Apply Execution’s proof decision. Close satisfied source tasks before optional live/rendered checks; create no task for those unless selected. Remove infeasible inferred blockers immediately on Goal/plan repair, retaining completed proof. Keep unavailable explicitly selected live proof blocked with enabling condition and `NO_RETRY_UNTIL_CHANGE`. Never demote required proof.
 
-Materialize execution tasks only for admitted selected work; useful discussion records may precede execution selection under the continuity guidance above. Authoring or recording alone is not execution permission. Worker support cannot manufacture task boundaries. Ask one substantive work question only for insufficient scope/gate/access/approval, never internal routing menus. Progress layout belongs to presentation and must not become a dashboard or pause ceremony.
+Execution tasks require admitted work. Discussion may precede selection; recording, authoring and helper support grant no execution or task split. Ask one work question only for missing scope, gate, access or approval, never routing menus. Let Presentation show progress without dashboards or pauses.
 
 ### Evidence handoff and finalization
 
-If durable docs are owed, reuse/init one fitting finalization task before all family tasks close; no duplicate gate. Evidence/handoff/owner sync stays ordered substeps unless independent owner/acceptance/resume earns a task. Dependencies gate finalization completion, not local handoff or supported interim [sync](execution-and-goal-frame.md); required proof stays binding. Technical tasks may close after verified evidence handoff. Finalization reconciles completed/pending task detail against source/design/proof and durable owners, verifies handoff, then completes last—not the first documentation opportunity. Do not empty the board then reconstruct transcripts. An open task is no persistence guarantee; no cleanup mechanism is assumed.
+When durable docs are owed, reuse or open one finalization task before all family tasks close. Treat evidence, handoff and owner sync as steps unless owner, acceptance or resume differ. Dependencies gate final completion, not local handoff or supported interim [sync](execution-and-goal-frame.md). Keep required proof binding. Technical tasks may close after verified handoff. Reconcile completed and pending detail against source, design, proof and durable owners; verify handoff and finish last. Never empty the board to reconstruct transcripts, assume cleanup or rely on open status for persistence.
 
-No docs obligation means no invented final task or dummy sentinel. Do not hold or close unrelated/other-session tasks. Missing evidence requires an honest coverage limit and resume condition, not board reset/recreation or fabricated prior results. [document-governance.md](document-governance.md) owns synthesis by document role, not raw task-log duplication.
+No docs due: no final task or sentinel. Never hold or close unrelated or other-session tasks. For missing evidence give the limit and resume condition; never fabricate, reset or recreate. [Governance](document-governance.md) requires role-specific synthesis, not copied logs.
 
 ### Tracking failures and synchronization
 
-If task creation/update fails, decide whether tracking is material. Repair title/scope/phase linkage before non-trivial phase-backed sync/closeout; bounded research may continue if tracking is non-material with its limitation stated. Task friction cannot excuse required durable state. Do not infer ownership/completion solely from convenient board status; checked design/implementation/proof remains stronger evidence.
+If task creation/update fails, decide whether tracking is material. Repair title, scope and phase linkage before substantial phase-backed sync/closeout. Non-material tracking gaps allow bounded research with disclosure, never skipping required durable records. Checked design, implementation and proof outrank board status for ownership and completion.
 
-Pending sections contain pending work only; completed detail goes to completed/history/referenced done. Avoid counters/priority grids/per-task timestamps/deadlines/telemetry and task-per-command overhead. Governance TODO order is design → runtime rule → changelog → TODO (plus required rollover links); late sync does not replace startup.
+Keep only pending work under pending. Move completed detail to completed, history or linked done. Avoid counters, priority grids, task timestamps, deadlines, telemetry and per-command tasks. Sync design → runtime rule → changelog → TODO with rollover links. Late sync never replaces startup.
 
 ## Trigger Dispatch and Boundaries
 
-- material governed outcome → classify once, activate only real owner surfaces
-- independently staged rollout/approval/proof → strict phase lineage and semantic coverage
-- selected Goal/phase execution → outcome-sized task admission, visible owner/gate
-- selected proof pending → required verification remains; optional live successor does not
-- oversized active entrypoint → preservation-first owner repair, never deletion by size
-- bounded gate passes → reconcile/close tasks; successor visibility does not select its execution
+- Material governed work → classify once; activate real owners only.
+- Staged rollout, approval or proof → apply ordered lineage and track semantics.
+- Selected execution → visible outcome, owner and gate.
+- Required proof pending → stay open; optional proof does not block.
+- Oversized entry → preserve first; size never permits deletion.
+- Gate met → reconcile and close; successors remain unselected.
 
-No filler phases, one task/phase/Patch per microstep, automatic new major, orphan history, second design authority, edit-only completion, unchanged retry or unselected successor scaffolding.
+No filler phases, artifacts per step, automatic majors, orphan history, parallel design authority, edit-only closure, unchanged retries or successor scaffolding.
 
 ## Integration
 
-Artifact/chain/integrity: [document-governance.md](document-governance.md), [document-integrity.md](document-integrity.md). Work/proof/goal: [execution-and-goal-frame.md](execution-and-goal-frame.md), [goal-authoring-and-route-support.md](goal-authoring-and-route-support.md), [coding-discipline.md](coding-discipline.md). Helper/capture: [worker-routing-and-context.md](worker-routing-and-context.md), [safe-io.md](safe-io.md).
+[Goal authoring](goal-authoring-and-route-support.md) constructs goals; [Coding](coding-discipline.md) governs proof methods, [Routing](worker-routing-and-context.md) helpers and [Safe I/O](safe-io.md) capture.
