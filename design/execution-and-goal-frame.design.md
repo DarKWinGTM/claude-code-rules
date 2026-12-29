@@ -1,7 +1,7 @@
 # Design - Execution and Goal Frame
 
 > **Parent Rule:** [../execution-and-goal-frame.md](../execution-and-goal-frame.md)
-> **Current Version:** 1.46
+> **Current Version:** 1.47
 > **Session:** withheld
 > **Full history:** [../changelog/execution-and-goal-frame.changelog.md](../changelog/execution-and-goal-frame.changelog.md)
 
@@ -27,6 +27,10 @@ It consolidates previously separate rule chains into one body-sufficient runtime
 ## Scope
 
 This design owns the target-state shape for execution continuity, goal-set review, priority balance, and completion-to-next-goal framing.
+
+Judge relevance before opening an issue, not just when trimming the answer. What would ignoring the observation change for the selected operation? If it would not affect the result, a decision, required evidence or safe execution, leave it out of both the work and the report. A plausible material consequence can justify a narrow check without making the observation a prerequisite. Enforce only requirements that apply here, including authorization, privacy and safeguards against concrete harm. Surface material risks even when not requested. Limit a stop to dependent actions or claims and continue independent authorized work.
+
+For example, a fixed-rate estimate uses the specified rates, not another consumer’s freshness or readiness checks. Confirming a current price does require current evidence. A missing rate prevents a total only where that rate is needed; it is not a zero. An explicit condition on access still applies regardless of how the data will be used. These are examples of the decision, not a checklist.
 
 Understand selected behavior and decision-changing facts before mechanism selection; establish enough data/owner/lifecycle/dependency/failure/acceptance context to compare realistic approaches and order required changes and proof. Distinguish a tentative user method from an explicit constraint, and investigate technical unknowns rather than asking the user to guess platform capabilities. For a pivotal design assumption, connect actual platform capability and the controllable operation/transport boundary to the intended consumer and desired outcome before endorsing costly dependent elaboration. A component check defined around our own assumed behavior does not establish that causal link. Prioritize source/contract inspection or the smallest authorized check/reversible experiment by consequence and reversal cost; revise affected options from the result. Provisional design remains valid without treating an unresolved premise as settled fact. This is proportional reasoning, not mandatory waterfall, exhaustive research, fixed alternative counts, per-design PoC/live proof or per-edit artifacts. User-owned constraints, decisions and existing safety/approval remain binding. [Coding Discipline](coding-discipline.design.md) owns predicates/state/representation and test execution; [Evidence Discipline](evidence-discipline.design.md) owns claim and nonfinding thresholds.
 

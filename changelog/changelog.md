@@ -1,9 +1,9 @@
 # Master Changelog - Claude Code Rules
 
 > **Project:** Claude Code Rules System
-> **Current Version:** 10.87
+> **Current Version:** 10.88
 > **Session:** withheld
-> **Latest Published Version:** 10.84
+> **Latest Published Version:** 10.87
 > **Version Shards:** [changelog/](changelog/)
 > **Legacy Archive:** [done/master-legacy-v6.3-v9.59.changelog.md](done/master-legacy-v6.3-v9.59.changelog.md)
 
@@ -13,6 +13,7 @@
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 10.88 | 2026-12-30 | **[Task relevance — Main release source](changelog/v10.88-operation-relevance.changelog.md#version-1088)** | withheld |
 | 10.87 | 2026-12-29 | **[Interactive decisions — Main release source, including v10.85–10.86](changelog/v10.87-interactive-decisions.changelog.md#version-1087)** | withheld |
 | 10.86 | 2026-12-29 | **[Status and item reporting — included in v10.87](changelog/v10.86-status-and-item-reporting.changelog.md#version-1086)** | withheld |
 | 10.85 | 2026-12-21 | **[Runtime compaction and verified user installation — included in v10.87](changelog/v10.85-behavior-preserving-runtime-compaction.changelog.md#version-1085)** | withheld |

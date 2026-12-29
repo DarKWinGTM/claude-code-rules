@@ -1,9 +1,9 @@
 # RULES Phase Summary
 
-> **Current Version:** 2.38
+> **Current Version:** 2.39
 > **Target Design:** [../design/phase-todo-artifact.design.md](../design/phase-todo-artifact.design.md) v1.42
 > **Session:** withheld
-> **Status:** Main v10.87 publication selected, including P073-27/v10.85 and v10.86. The v10.84 native-board readback limit is unchanged.
+> **Status:** Main [v10.88 release source](../changelog/changelog/v10.88-operation-relevance.changelog.md#version-1088) follows [v10.87](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/v10.87). The v10.84 native-board readback limit is unchanged.
 > **Full history:** [../changelog/changelog.md](../changelog/changelog.md)
 > **Daily History:** [history/2026-08-10.md](history/2026-08-10.md); [history/2026-08-09.md](history/2026-08-09.md); [history/2026-05-16.md](history/2026-05-16.md); [history/2026-05-08.md](history/2026-05-08.md)
 > **Pre-Rollover Snapshot:** [history/2026-08-09-pre-rollover-SUMMARY.md](history/2026-08-09-pre-rollover-SUMMARY.md)
@@ -21,7 +21,7 @@ This file is the compact active roadmap/index. Start here for current execution 
 
 ### Active Slice
 
-No new phase is selected. The [v10.87 interactive decision](../changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087) and [v10.86 reporting](../changelog/changelog/v10.86-status-and-item-reporting.changelog.md#version-1086) updates are separate from the latest completed phase. [P073-27 / v10.85](phase-073-27-behavior-preserving-runtime-compaction.md) reduced Main19 by 15,177 characters (8.28%) under the [compaction contract](../design/design/runtime-compaction.design.md). Paired decision checks, all 51 Runtime tests and the Linux installer fixtures passed. The user installation matched all 19 files and the ordered manifest. The 26-file total still exceeds the warning threshold.
+No new phase is selected. The [v10.88 task relevance](../changelog/changelog/v10.88-operation-relevance.changelog.md#version-1088), [v10.87 interactive decision](../changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087) and [v10.86 reporting](../changelog/changelog/v10.86-status-and-item-reporting.changelog.md#version-1086) updates are separate from the latest completed phase. [P073-27 / v10.85](phase-073-27-behavior-preserving-runtime-compaction.md) reduced Main19 by 15,177 characters (8.28%) under the [compaction contract](../design/design/runtime-compaction.design.md). Paired decision checks, all 51 Runtime tests and the Linux installer fixtures passed. The user installation matched all 19 files and the ordered manifest. The 26-file total still exceeds the warning threshold.
 
 [P152-02 / v10.84](phase-152-02-context-aware-discussion-continuity.md) passed source/procedure, selected native adoption, Main19 installation and immutable publication gates. Tasks1.41, Execution1.42 and workflow1.2 make task records useful shared discussion memory while preserving implementation authority. The separate receipt's public/installed readback passed, but final Task10 update acknowledgment was followed by missing-task/empty-list readback; native-board administrative closure is unverified under the [child's scoped limit](phase-152-02-context-aware-discussion-continuity.md#native-board-administrative-readback-limit). The immutable source tag remains unchanged. Completed [P152-01 / v10.83](phase-152-01-governed-skill-development-and-adoption.md) and its preservation limits remain provenance. RAM/OOM Task32 stays paused; companion plugin/config, Product work and hosted PR remain excluded.
 

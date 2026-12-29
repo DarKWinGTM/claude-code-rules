@@ -1,8 +1,8 @@
 # Claude Code Rules - TODO
 
-> **Last Updated:** 2026-12-29
-> **Current Release:** v10.84 was the last verified publication before the v10.87 source snapshot.
-> **Active Wave:** Main v10.87 publication includes v10.85–10.86 and Execution1.43–1.46. P152-02 native-board closure readback remains unverified; RAM/OOM Task32 remains paused.
+> **Last Updated:** 2026-12-30
+> **Current Release:** [Main v10.87](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/v10.87) was the last verified publication before the v10.88 source snapshot.
+> **Active Wave:** [Main v10.88 — task relevance](changelog/changelog/v10.88-operation-relevance.changelog.md#version-1088). No new Main phase selected. P152-02 native-board closure readback remains unverified; RAM/OOM Task32 remains paused.
 > **History:** [2026-08-10 movement](todo/history/2026-08-10.md); [2026-08-09 movement](todo/history/2026-08-09.md); [2026-08-09 pre-rollover snapshot](todo/history/2026-08-09-pre-rollover-TODO.md); [earlier history](todo/history/)
 > **Done Detail:** [rules release closeouts](todo/done/rules-release-closeouts.md); [todo/done/](todo/done/)
 
@@ -10,7 +10,7 @@
 
 ## Active / In Progress
 
-- [ ] **[Main v10.87 publication](changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087):** Include the [Execution1.45 guard clarification](changelog/execution-and-goal-frame/v1.45-artifact-preserving-guards.changelog.md#version-145), retaining Execution1.43–1.44 in 1.46. Check the scoped source, installation, public payload, branch, annotated tag and GitHub Release before recording completion. Exclude local identifiers, Skills and plugin changes.
+- [ ] **[Main v10.88 publication](changelog/changelog/v10.88-operation-relevance.changelog.md#version-1088):** Execution 1.47, release checks and Main19 installation verified locally. Check the scoped public tree, `master`, annotated tag and GitHub Release before recording publication.
 - [ ] **P152-02 administrative closure readback:** source/procedure, installed payloads, immutable v10.84 Release and separate receipt publication passed. Task10 completion update returned success, but immediate TaskGet reported `Task not found` and TaskList reported `No tasks found`; persisted final status/continued visibility is unverified, not a proved cleanup/deletion mechanism. No board recreation/reset or unchanged retry. Resume only through the supported original-record/status owner or checked lifecycle evidence. [Scoped limit](phase/phase-152-02-context-aware-discussion-continuity.md#native-board-administrative-readback-limit); completed technical gates remain closed.
 RAM/OOM Task32 stays paused. P073-26, P152-01 and earlier immutable-tag receipts remain closed provenance; the current wave does not rewrite them.
 

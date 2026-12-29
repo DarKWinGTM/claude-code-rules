@@ -1,7 +1,7 @@
 # Runtime Architecture - RULES System Design
 
 > **Parent Design:** [../design.md](../design.md)
-> **Current Version:** 10.87
+> **Current Version:** 10.88
 > **Session:** withheld
 > **Section:** Rule architecture
 > **Full history:** [../../changelog/changelog.md](../../changelog/changelog.md)
@@ -22,7 +22,7 @@ Exactly nineteen source-owned root Rules retain one body-sufficient owner per re
 | 7 | `document-governance.md` | `document-governance.design.md v1.24` | artifact roles, affected-owner synthesis, chain selection, diagram/Patch and UDVC-1 eligibility |
 | 8 | `document-integrity.md` | `document-integrity.design.md v1.16` | references, lossless rollover, payload/project proof and preservation |
 | 9 | `evidence-discipline.md` | `evidence-discipline.design.md v1.12` | conditional feasibility, missing-precedent limits, decisive assumptions, bound receipts and evidence/claim/witness thresholds |
-| 10 | `execution-and-goal-frame.md` | `execution-and-goal-frame.design.md v1.46` | guard impact, selected commitments through closeout, refactor-consent continuation and material scope clarification, tentative method versus constraint, pivotal mechanism-to-outcome checks, fact-led route/cadence, mode/scope, proof selection and closure |
+| 10 | `execution-and-goal-frame.md` | `execution-and-goal-frame.design.md v1.47` | operation-specific relevance and prerequisites, guard impact, selected commitments through closeout, refactor-consent continuation and material scope clarification, tentative method versus constraint, pivotal mechanism-to-outcome checks, fact-led route/cadence, mode/scope, proof selection and closure |
 | 11 | `explanation-and-presentation.md` | `explanation-and-presentation.design.md v1.31` | required decision prompts before reporting, plain synthesis, traceable regrouping, current work versus full inventories, independent case results and unframed diagrams |
 | 12 | `goal-authoring-and-route-support.md` | `goal-authoring-and-route-support.design.md v1.6` | checked Goal construction, proof slots and verified route/Plan-reference lifecycle |
 | 13 | `external-verification-and-source-trust.md` | `external-verification-and-source-trust.design.md v1.9` | eligible source ranking/corroboration/conflicts |

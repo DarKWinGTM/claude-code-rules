@@ -3,11 +3,11 @@
 ## 0) Document Control
 
 > **Parent Scope:** RULES System Design
-> **Current Version:** 10.87
+> **Current Version:** 10.88
 > **Session:** withheld
 > **Full history:** [../changelog/changelog.md](../changelog/changelog.md)
 > **Shard Directory:** [design/](design/)
-> **Selected Target:** v10.87: ask for required decisions through the appropriate channel before reporting progress; keep status and follow-ups traceable.
+> **Selected Target:** v10.88: [Execution 1.47](execution-and-goal-frame.design.md#scope) filters observations by their consequences for the selected operation before expanding work, asking the user or imposing prerequisites.
 
 ---
 

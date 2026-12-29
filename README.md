@@ -19,7 +19,7 @@
 <table>
 <tr>
 <td align="center" width="200">
-  <b>v10.87</b><br><sub>Interactive Decisions</sub>
+  <b>v10.88</b><br><sub>Task Relevance</sub>
 </td>
 <td align="center" width="200">
   <b>19</b><br><sub>Active Runtime Rules</sub>
@@ -33,11 +33,11 @@
 </tr>
 </table>
 
-> **Main v10.87 · [Release](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/v10.87) · [Changes](changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087)**
+> **Main v10.88 · [Release](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/v10.88) · [Changes](changelog/changelog/v10.88-operation-relevance.changelog.md#version-1088)**
 >
-> When a decision is needed, ask first through the appropriate approval or question prompt. A progress report should not get in the way of the choice. The Rules also distinguish approval from submission and confirmed progress, keep items traceable across follow-ups, and leave deferred work paused.
+> Before investigating a detail or asking you about it, the Rules now ask what it could change for your task. For example, a fixed-rate estimate uses the rates you specify. Confirming today’s price requires current evidence. Access restrictions still apply to both.
 >
-> This release includes [v10.86 reporting](changelog/changelog/v10.86-status-and-item-reporting.changelog.md#version-1086) and [v10.85 compaction](changelog/changelog/v10.85-behavior-preserving-runtime-compaction.changelog.md#version-1085). The install command, order of the 19 Rules and separate seven-Skill library are unchanged. [Previous release evidence and limits](phase/phase-152-02-context-aware-discussion-continuity.md#publication-and-final-receipt).
+> The install command and order of the 19 Rules are unchanged. The same tag includes [all seven Native RULES Skills](https://github.com/DarKWinGTM/claude-code-rules/tree/v10.88/skills), installed separately. [Previous release: interactive decisions](changelog/changelog/v10.87-interactive-decisions.changelog.md#version-1087).
 
 <!-- CTA Buttons -->
 <p>
@@ -312,7 +312,7 @@ The existing launcher still installs only the nineteen Rules to `.claude/rules/`
 | Rule | Purpose | Key Benefit |
 |:-----|:--------|:------------|
 | [`coding-discipline.md`](coding-discipline.md) | Contract-first coding discipline | Semantic ownership, simpler-complete-alternative complexity criteria, distinct test evidence and proportionate functional/architecture proof |
-| [`execution-and-goal-frame.md`](execution-and-goal-frame.md) | Evidence-led development and goal framing | Preserves ongoing discussion continuity, orders selected work/proof, and keeps scope and reachable closure intact |
+| [`execution-and-goal-frame.md`](execution-and-goal-frame.md) | Evidence-led development and goal framing | Filters observations by their impact on the task, preserves decisions across turns and continues through the required checks |
 | [`goal-authoring-and-route-support.md`](goal-authoring-and-route-support.md) | Governed `/goal` authoring and route support | Constructs proof-layer-aware goals, orders prerequisites, and preserves verified `Plan reference` and `/plan` overflow guards |
 | [`worker-routing-and-context.md`](worker-routing-and-context.md) | Worker routing and context control | Uses the smallest effective lane and owns checked Agent Team reuse/steer/wait/partition/respawn decisions |
 | [`phase-todo-artifact.md`](phase-todo-artifact.md) | Artifact initiation, phase, and TODO doctrine | Admits useful discussion records, governs artifact/phase lineage and separates durable TODO from live task memory |

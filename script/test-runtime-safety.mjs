@@ -197,6 +197,15 @@ test('a required user decision prompts first through the applicable channel', ()
   requiresClause(decision, /none of these channels grants authority[^\n]*reuse answers within scope[^.]*never solicit secrets/i);
 });
 
+test('observations justify checks and prerequisites only for the operation at hand', () => {
+  const scope = execution.split('## 2. Scope and Simplest Complete Decision')[1]?.split('\n### ')[0] ?? '';
+  requiresClause(scope, /what ignoring an observation could change for this operation:[^.]*result[^.]*decision[^.]*proof[^.]*safety/i);
+  requiresClause(scope, /no material effect[^.]*do not investigate[^.]*warn[^.]*ask/i);
+  requiresClause(scope, /shared data[^.]*another consumer[^.]*do not establish a prerequisite/i);
+  requiresClause(scope, /require a condition only when[^.]*contract[^.]*dependency[^.]*concrete risk/i);
+  requiresClause(scope, /preserve[^.]*authorization[^.]*privacy[^.]*required proof[^.]*stop only the affected/i);
+});
+
 test('tentative user methods stay distinct from binding constraints and technical facts', () => {
   const premise = execution.split('### Premise and completed-baseline protection')[1]?.split('### Architecture-bearing action')[0];
   assert.ok(premise, 'the existing premise owner must remain active');

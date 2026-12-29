@@ -1,7 +1,7 @@
 # Changelog - Execution and Goal Frame
 
 > **Parent Document:** [../execution-and-goal-frame.md](../execution-and-goal-frame.md)
-> **Current Version:** 1.46
+> **Current Version:** 1.47
 > **Session:** withheld
 
 ---
@@ -10,6 +10,7 @@
 
 | Version | Date | Changes | Session ID |
 |---------|------|---------|------------|
+| 1.47 | 2026-12-30 | **[Judge observations by their effect on the current task](execution-and-goal-frame/v1.47-operation-relevance.changelog.md#version-147)** | withheld |
 | 1.46 | 2026-12-21 | **[Compact scope, review and continuation guidance](execution-and-goal-frame/v1.46-behavior-preserving-compaction.changelog.md#version-146)** | withheld |
 | 1.45 | 2026-11-23 | **[Preserve selected behavior when choosing guards](execution-and-goal-frame/v1.45-artifact-preserving-guards.changelog.md#version-145)** | withheld |
 | 1.44 | 2026-11-22 | **[Honor withdrawn work and finish actionable obligations](#version-144)** | withheld |
