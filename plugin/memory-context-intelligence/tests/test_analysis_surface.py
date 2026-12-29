@@ -1528,6 +1528,79 @@ class AnalysisSurfacePayloadTests(unittest.TestCase):
 
 
 class ProgressiveWrapperTests(unittest.TestCase):
+    def test_calendar_session_wrapper_binds_caller_and_limits_without_progress(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory)
+            memory = project / ".memsearch" / "memory"
+            memory.mkdir(parents=True)
+            home = project / "home"
+            state = home / ".claude" / "memory-context-intelligence" / "progress.json"
+            state.parent.mkdir(parents=True)
+            state.write_text('{"unchanged":"pending fixture"}')
+            days = [(date.today() - timedelta(days=i)).isoformat() for i in range(3)]
+            stale = (date.today() - timedelta(days=45)).isoformat()
+            for day in [*days, stale]:
+                (memory / f"{day}.md").write_text(
+                    "### 10:00\n<!-- session:origin turn:t1 transcript:private.jsonl -->\n"
+                    + ("- Approval was required but recovery was missing. " + "Bounded evidence. " * 15 + "\n") * 5
+                )
+            command = ["bash", str(PACKAGE_ROOT / "bin" / "memory-context-intelligence"), "analysis-surface",
+                       "--window-days", "3", "--arguments", "session=origin"]
+            for caller, ambient, day, extra in [
+                ("fork", "origin", days[0], ["--max-records", "2", "--max-chars", "256", "--max-shard-bytes", "1024"]),
+                ("origin", "fork", days[0], []), ("fork", "origin", stale, ["--max-chars", "256"]),
+            ]:
+                env = {"HOME": str(home), "PATH": os.environ["PATH"], "TMPDIR": directory,
+                       "CLAUDE_CODE_SESSION_ID": ambient, "PYTHONDONTWRITEBYTECODE": "1", "LANG": "C.UTF-8"}
+                with self.subTest(caller=caller, day=day):
+                    result = subprocess.run(command + ["--session-id", caller, "--current-day", day, *extra],
+                                            cwd=project, env=env, capture_output=True, text=True, timeout=20)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    payload = json.loads(result.stdout)
+                    self.assertNotIn("progress", payload)
+                    self.assertEqual(state.read_text(), '{"unchanged":"pending fixture"}')
+                    window = payload["analysis_window"]
+                    self.assertEqual(window.get("mode"), "explicitly-narrowed")
+                    self.assertIsNone(window["next_older_than_day"])
+                    coverage = window["coverage"]
+                    self.assertEqual(coverage["read_days"], [stale] if day == stale else days)
+                    self.assertNotIn("scope_session_id", payload)
+                    self.assertNotIn("caller_session_id", payload)
+                    self.assertEqual(
+                        payload["session_roles"],
+                        {
+                            "scope": "evidence-filter",
+                            "caller": "invoking-session",
+                            "relation": "same-session" if caller == "origin" else "different-session",
+                        },
+                    )
+                    if day == stale:
+                        self.assertEqual(payload["status"], "dormant")
+                        self.assertFalse(payload.get("topic_discovery_evidence"))
+                        self.assertEqual(coverage["selected_days"], [stale])
+                        self.assertEqual(coverage["session_seen_days"], [stale])
+                        self.assertEqual(coverage["sampled_days"], [])
+                        self.assertEqual(coverage["unsampled_days"], [stale])
+                        self.assertEqual(coverage["sampled_refs_by_day"], {})
+                        self.assertEqual(coverage["content_truncated_refs"], [])
+                        continue
+                    self.assertIsNone(payload["scope_day_shard"])
+                    self.assertNotIn("current-session", payload["scope_basis"])
+                    evidence = payload["topic_discovery_evidence"]
+                    self.assertEqual(len(evidence), 2 if extra else 9)
+                    self.assertEqual(coverage["byte_truncated_days"], days if extra else [])
+                    self.assertLessEqual(sum(len(item["content"]) for item in evidence), 256 if extra else 6000)
+                    self.assertEqual(coverage["sampled_days"], days[:2] if extra else days)
+                    refs = [ref for group in coverage["sampled_refs_by_day"].values() for ref in group]
+                    self.assertCountEqual(refs, [item["ref"] for item in evidence])
+                    for item in evidence:
+                        self.assertEqual(set(item), {"ref", "content", "content_truncated"})
+                        self.assertNotIn("private.jsonl", item["content"])
+                        self.assertNotIn("origin", item["content"])
+                    self.assertTrue(payload["topic_cards"])
+                    expected = "confirmed-in-current-session" if caller == "origin" else "historical-only"
+                    self.assertEqual(payload["topic_cards"][0]["current_session_confirmation"], expected)
+
     def test_catch_up_acknowledges_each_batch_and_freezes_endpoint(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             project = Path(directory)

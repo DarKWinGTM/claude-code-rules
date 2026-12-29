@@ -1,8 +1,8 @@
 # Changelog - memory-context-intelligence
 
 > **Parent Document:** [../design/design.md](../design/design.md)
-> **Current Version:** 0.1.91
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5 (2026-11-11)
+> **Current Version:** 0.1.92
+> **Updated:** 2026-12-29
 > **Selected Parent Model:** generic parent
 > **Selected Chain Shape:** flat-sibling-shards
 
@@ -20,7 +20,9 @@ Prior installed corrective checkpoint: `v0.1.86` / package `0.9.38` fixes the co
 
 Prior source checkpoint: `v0.1.87` / package `0.9.39` completes the selected source/fixture/static skill-contract/document gate for balanced historical sampling, selected/read/sampled coverage, canonical intake evidence references and caller-local semantic discovery before deterministic seeds. Matching completed outcomes and actual one-pass fresh discovery retain strict eligibility. The current shard records 187 passing package tests and bounded package/document/protected-state checks; installed0.9.38 and immutable published0.9.31 remain separate. No installation/model/native-slash/publication proof is selected for0.9.39.
 
-Current release: `v0.1.91` / package `0.9.43` replaces blanket covered-principle suppression with trace-supported incremental contributions at existing owners. Skill35/35, package212/212, final manifest/validator and bounded synthetic interpretation passed, without demonstrated behavioral gain. Source `9c76f5600ce5b5d607b4c0169809ef418e4c7650` is immutable-tagged/public; native existing local update passed21-runtime/14 selected install-time files and preserved checked settings/catalog/other registrations/progress. Coordinated103-file public bytes/Git modes/ref/Release proof passed. Mainv10.80 is latest; the plugin Release is not latest. No engine/progress/config/corpus changes. [Details and exact five cached-document exclusions](v0.1.91-incremental-rule-enrichment.changelog.md).
+Current source and verified local install: [v0.1.92](v0.1.92-calendar-session-inspection.changelog.md) / package `0.9.44` corrects cross-day session inspection and coverage. Native update, runtime parity and installed wrapper fixtures passed. Publication and session adoption are separate from installation.
+
+Previous release: `v0.1.91` / package `0.9.43` replaces blanket covered-principle suppression with trace-supported incremental contributions at existing owners. Skill35/35, package212/212, final manifest/validator and bounded synthetic interpretation passed, without demonstrated behavioral gain. Source `9c76f5600ce5b5d607b4c0169809ef418e4c7650` is immutable-tagged/public; native existing local update passed21-runtime/14 selected install-time files and preserved checked settings/catalog/other registrations/progress. Coordinated103-file public bytes/Git modes/ref/Release proof passed. Main v10.80 was latest at that checkpoint; the plugin Release was not latest. No engine/progress/config/corpus changes. [Details and exact five cached-document exclusions](v0.1.91-incremental-rule-enrichment.changelog.md).
 
 Prior released correction: `v0.1.90` / package `0.9.42` adds guided missing period/Topic-target choices, a whole-invocation1–14-calendar-day limit including today, pre-read filtering and frozen date-bound continuation. Legacy unrestricted pending stays unchanged in the same checkpoint store; target count never widens evidence. The211-test isolated suite passed. Source `c28bfe0078bd7f4afc79a5299b951d36ec3dd447`, immutable tag `memory-context-intelligence--v0.9.42` and non-draft/non-prerelease Release are public;22 selected public bytes/modes matched. Native local-scope update0.9.41→0.9.42 passed21-file runtime parity and preserved checked settings/catalog/other registrations/progress. Main Rules `v10.79` remains latest; reload is left to the user. Details and post-install documentation exclusions: [0.1.90](v0.1.90-guided-calendar-window.changelog.md).
 
@@ -44,6 +46,7 @@ The changelog no longer stays `single-file-bootstrap` because the active version
 
 | Version | Date | Detail |
 |---|---|---|
+| 0.1.92 | 2026-12-29 | [Calendar session inspection — package 0.9.44 source and local install](v0.1.92-calendar-session-inspection.changelog.md) |
 | 0.1.91 | 2026-11-11 | [Incremental rule enrichment — package0.9.43 candidate](v0.1.91-incremental-rule-enrichment.changelog.md) |
 | 0.1.90 | 2026-11-10 | [Guided calendar-window analysis — source0.9.42](v0.1.90-guided-calendar-window.changelog.md) |
 | 0.1.89 | 2026-11-10 | [Natural-language analysis intent — source0.9.41](v0.1.89-natural-language-analysis-intent.changelog.md) |

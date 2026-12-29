@@ -3,8 +3,8 @@
 ## 0) Document Control
 
 > **Parent Scope:** memory-context-intelligence plugin-local governed design chain
-> **Current Version:** 0.1.90
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5 (2026-11-10)
+> **Current Version:** 0.1.92
+> **Updated:** 2026-12-29
 > **Parent Design:** [design.md](design.md)
 
 ---
@@ -80,7 +80,13 @@ Use the source-of-truth markdown and anchor structure to define the bounded cand
 - explicit `session=` narrows to one session when present
 - explicit `lookback=` shortens the effective time window inside the selected narrow slice
 
-Explicit/configured day/session/lookback/text filters and scoped session retrieval retain their existing ordering/narrowing semantics and are non-advancing inspection. Direct `intake`, replay and trial stay stateless unless the analysis surface explicitly supplies its MCI batch request.
+All explicit/configured narrowing is non-advancing inspection, never catch-up or supplemental discovery. Direct `intake`, replay and trial stay stateless unless the analysis surface explicitly supplies its MCI batch request.
+
+### Explicit session inside a selected calendar window
+
+For an explicit `session=` with a valid trace-enabled policy and calendar window, scan the available in-window shards newest first up to the smaller of the configured and runtime shard limits (at most 10). A shard without the requested session costs a read, not a record slot. Apply the exact session and any literal filter before sampling. Do not substitute the caller or widen to other sessions. An explicit day, same-day lookback or direct same-day widening opt-in retains single-day selection. Config-only session defaults and calls without a calendar window retain their former scope. Invalid or trace-disabled policy must not expand reads. For this expansion only, distinguish omitted defaults from malformed [source policy](09-init-configuration-surface.design.md) before normalization. An unreadable file, malformed policy container, empty or unrecognized class selection, unusable shard cap or non-boolean widening option retains the single-day boundary. Preserve the existing integer cap normalization and the defaults for other modes; report the restriction without changing stored config.
+
+Multiple selected days use the existing bounded raw reader, not one recall query per day. For raw samples rotate across matching days, then distinct summary entries (later entries first within a day), before repeating bullets of a long entry. Return the selection in source order within each day. Reserve character space across selected excerpts. When the record limit is omitted, allow `max(8, 3 × selected shard count)` records (at most 30) to leave room for a statement, correction and clarification per day. This is capacity, not a guarantee of three records, chronology or causal linkage. Explicit record, character and per-shard byte budgets pass through the wrapper and use the intake clamps; the 6000-character and 65536-byte defaults do not grow. Other modes keep the default eight records. See [08](08-memory-evidence-source-model.design.md) for coverage and interpretation.
 
 ### Incremental completion and catch-up
 
@@ -93,7 +99,7 @@ Plain invocation stops after one acknowledged batch. Only explicit whole-period 
 Skill startup uses one `--startup` injection that reads no corpus/progress. Claude receives slash text through documented Skill substitution and first interprets it under [02](02-topic-list-and-choice-flow.design.md). Before acquisition, serialize only requested retrieval controls using the existing day/session/lookback/text/config/mode interfaces. Always pass the resolved calendar controls; pass explicit `--arguments ""` when no additional restrictions are requested, retaining output instructions in caller context. Free text reaches the existing scope parser only for a genuine literal-filter request; direct internal CLI parsing remains unchanged. Shell-quote values as data, never evaluate substitutions or interpolate user text into eager execution. Unsupported/ambiguous constraints or a literal colliding with control syntax must be clarified rather than silently discarded or reinterpreted. This neither assumes a shell-exported argument variable nor adds a natural-language parser or second state owner.
 
 ### L1 — preferred scoped recall search
-Inside the selected slice, prefer memsearch `search → expand` retrieval when the runtime can resolve that path in checked scope.
+For a single readable, complete selected session shard, prefer memsearch `search → expand` when available. Only hits bound to the selected shard may supply excerpts. Do not use recall to bypass a missing or byte-limited raw read. Multiple shards use the raw path directly; do not call that a failed recall attempt.
 
 ### L1b — bounded raw fallback
 If memsearch-backed retrieval is unavailable or returns no useful bounded records, fall back to bounded raw shard filtering before presentation.

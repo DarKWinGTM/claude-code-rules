@@ -2,13 +2,35 @@
 
 > **Summary File:** [SUMMARY.md](SUMMARY.md)
 > **Phase ID:** 078
-> **Current Version:** 0.1.90
-> **Status:** package0.9.42 guided calendar-window correction is released and installed in the existing local scope. Source/local/synthetic,22-file fresh public byte/mode/ref and21-file installed-runtime parity gates passed. Original0.9.40/0.9.41 evidence remains preserved; reload is user-owned and real analysis awaits a selected recent period
-> **Target Design:** [../design/design.md](../design/design.md) v0.1.90
+> **Current Version:** 0.1.92
+> **Status:** Package `0.9.44` calendar session inspection verified at source and installed locally. Previous release: [0.9.43](../changelog/v0.1.91-incremental-rule-enrichment.changelog.md). Running-session adoption is separate.
+> **Target Design:** [../design/design.md](../design/design.md) v0.1.92
 > **Design References:** [07 scope/progress](../design/07-recall-scoping-and-time-window.design.md); [08 evidence](../design/08-memory-evidence-source-model.design.md); [02 flow](../design/02-topic-list-and-choice-flow.design.md); [09 config](../design/09-init-configuration-surface.design.md)
 > **Patch References:** none — approved implementation plan and bounded source diff supply the review boundary; no separate Patch required
 > **Full history:** [../changelog/changelog.md](../changelog/changelog.md)
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5 (2026-11-10)
+> **Updated:** 2026-12-29
+
+## Bounded calendar session correction — source 0.9.44
+
+The original guided-window implementation (2026-11-10) limited explicit session inspection to the latest shard. This is the same calendar scope and non-advancing boundary, not a new persistence or eligibility phase. See [0.1.92](../changelog/v0.1.92-calendar-session-inspection.changelog.md).
+
+### Development verification — 0.9.44
+
+- `new_focused_test` and `existing_test`: 10 focused checks and the full `python3 -B -m unittest discover -s tests -q` suite (221 tests) passed with isolated HOME and no Memsearch executable on PATH. A one-record limit still allowed an older match past a nonmatching day. Tests checked anchor changes, single-day exceptions, partial/failed reads and source binding using controlled recall responses, not a live index.
+- `smoke_check`: the source `analysis-surface` wrapper on seven busy fixture days returned 21 excerpts in 6,000 characters, retaining each report, question and answer in order; an explicit limit of eight still represented all seven days. A two-file cap excluded five days. These results describe the fixtures, not guaranteed coverage. Different caller and evidence sessions remained distinct even with conflicting ambient identity.
+- Postflight exposed two gaps after the first green suite: malformed policy normalized to broader defaults, and stale input retained references not sent to discovery. Extended regressions now cover both. The wrapper limited malformed policy to one day, emitted no trace when disabled and reported one day seen but zero sampled for stale input. Fixture config and pending progress stayed unchanged; inspection without a progress file created none.
+- Synthetic full-Skill interpretation: the recorded baseline and candidate both retained the supported case and did not join disconnected excerpts. No decision improvement was demonstrated. A fresh reader also declined to infer period-wide absence from a policy-limited partial read or dormant input. This is interpretation evidence only, not native invocation or a measured model benefit.
+- Source plugin validation passed. The directory check warned about a missing icon; the validator also noted `bin/` compatibility on claude.ai and undeclared network hosts. This is not a publication review.
+
+The development gate involved no new acquisition path, state migration, real corpus or checkpoint operation, install, reload, publication or Main RULES change.
+
+### Local installation — 0.9.44
+
+- After the separate user request, Claude Code CLI `2.1.353` updated `memory-context-intelligence@darkwingtm` from `0.9.43` to `0.9.44` in the existing local project scope through the [directory marketplace](../design/06-plugin-installability.design.md). Registry and native list agreed on one local installation, version, project and cache path. The native list showed it enabled. The registry recorded the repository HEAD, whose committed manifest at the time said `0.9.43`; the working directory supplied the new package, not a `0.9.44` commit or release.
+- At install time, all 351 file paths, bytes and modes matched the working source, including the 21 runtime files. All three installed Skill bodies and versions were checked. The other 26 registry identities, three settings files, marketplace registry, catalog, MCI config and progress matched their pre-update baselines. All 350 previous cache files were unchanged; the old directory gained `.orphaned_at`. See [0.1.92](../changelog/v0.1.92-calendar-session-inspection.changelog.md) for the subsequent receipt and publication metadata changes.
+- The installed validator passed with the same caveats as source. The installed executable read seven isolated fixture days: 21 excerpts in 6,000 characters with the short exchanges retained, eight excerpts across seven days with an explicit cap, and one older match past a nonmatching newest day with a one-record cap. Caller/evidence separation, minimized fields and absent or existing progress were preserved. This did not invoke a live slash command, inspect real history or reload the session.
+
+Reload is user-owned. On a mismatch, stop before reload and reconcile the installed row and cache; any restoration requires a separately approved known-good version. No automatic reinstall or checkpoint reset.
 
 ## Objective and lineage
 

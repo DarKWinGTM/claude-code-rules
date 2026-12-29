@@ -367,6 +367,15 @@ class AnalysisSkillContractTests(unittest.TestCase):
         self.assertLess(text.index("Local semantic discovery before generated seeds"), text.index("Parallel viewpoint discovery before the eligibility gate"))
         self.assertLess(text.index("Local semantic discovery before generated seeds"), text.index("Eligibility gate before presentation"))
 
+    def test_calendar_session_guidance_uses_caller_only_provenance_and_bounded_coverage(self) -> None:
+        text = RUNTIME_ANALYSIS.read_text(encoding="utf-8")
+        for field in ("scope_session_id", "caller_session_id", "shard_limited_days", "session_seen_days", "sampled_refs_by_day"):
+            self.assertIn(f"`{field}`", text, field)
+        self.assertIn("within the bytes read", text)
+        self.assertIn("roles, not raw session IDs", text)
+        self.assertIn("not proof of an exchange", text)
+        self.assertIn("never send the day map to workers", text)
+
     def test_supplemental_search_requires_new_semantic_discovery_not_history_reaudit(self) -> None:
         text = RUNTIME_ANALYSIS.read_text(encoding="utf-8")
         self.assertIn("perform local semantic discovery on the new canonical evidence", text)
@@ -477,7 +486,8 @@ class AnalysisSkillContractTests(unittest.TestCase):
     def test_topic_design_defines_novelty_and_trace_eligibility(self) -> None:
         design = (PACKAGE_ROOT / "design" / "02-topic-list-and-choice-flow.design.md").read_text(encoding="utf-8")
         self.assertIn("Trace-to-claim entailment", design)
-        self.assertIn("Active RULES novelty", design)
+        self.assertIn("Active RULES incremental contribution", design)
+        self.assertIn("Suppress pure duplicates without incremental contribution", design)
         self.assertIn("Completed-work novelty", design)
         self.assertIn("Fail closed", design)
         self.assertIn("zero or more eligible topics", design)

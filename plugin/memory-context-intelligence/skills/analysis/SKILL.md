@@ -1,7 +1,7 @@
 ---
 name: analysis
 description: Use when the user wants analysis of real work evidence, anchored by memsearch-backed traces and optionally strengthened by durable memory or governance context, so Claude can propose RULES or workflow improvement topics in a proposal-first format.
-version: 0.9.43
+version: 0.9.44
 ---
 
 # Memory Context Intelligence Analysis
@@ -124,6 +124,12 @@ Use `topic_discovery_evidence` canonical `content`, not the 220-character displa
 - Only then compare with deterministic cards as advisory seeds, not a closed topic catalog. Verify their `evidence_refs` against the canonical excerpts; do not inherit unrelated seed scores, confidence, or recurrence. The worker projection omits private source metadata: claim cross-session/day breadth only when the candidate's actual evidence basis has matching checked provenance, not from an unrelated seed or sample-wide coverage.
 - Read `analysis_window.coverage` to distinguish selected, read, and sampled days, empty/unreadable/byte-limited days, unsampled material, and content truncation. Explicit non-advancing inspection is bounded sampling, not all-record coverage. Incremental coverage describes only the complete contiguous batch before its cursor; a day may remain unfinished. Missing or truncated decision evidence cannot be invented or recovered from generated previews.
 
+### Reporting a requested session
+
+- Use `scope_session_id` for the evidence filter and `caller_session_id` for the invocation. Describe **roles, not raw session IDs**: a fork reviewing its source is not confirmation in the current session. `scope_day_shard` can be null. With `session=` the window can span multiple available days (newest first, up to the configured cap or 10, whichever is smaller); `day=` or same-day `lookback=` still restricts it to one day. Multi-day raw sampling is not a failed recall attempt.
+- Include a short coverage line even for zero topics: requested dates → days selected/read → session observed **within the bytes read** (`session_seen_days`, before literal filtering) → days represented in the excerpts (`sampled_days`). Identify material gaps: `shard_limited_days` were skipped by the cap; unreadable, partial, filtered or unsampled input cannot establish absence. A record limit caps output, not the days searched. Never describe a bounded sample as a full transcript.
+- Use `sampled_refs_by_day` locally to check which day supplied each trace ref; never send the day map to workers. Read the selected statement, objection and clarification together **only when their content links them**. A shared day, session or excerpt order is not proof of an exchange, verbatim turns or repeated incidents. If the link is missing, report that limit instead of reconstructing the conversation or fetching more evidence.
+
 ## Parallel viewpoint discovery before the eligibility gate
 
 The `signals` command creates deterministic local candidates; its in-process lane findings are not spawned workers. The analysis payload includes `topic_discovery_evidence`, a bounded projection of canonical trace content from the same intake with run-local excerpt references. Local semantic discovery remains the baseline; optional workers add independent perspectives. When that evidence supports multiple independent viewpoints and caller-session subagents are available, use caller-session subagent tools to launch one independent read-only subagent per useful perspective, concurrently, capped at three, before the eligibility gate. Skip any perspective that lacks a distinct trace-supported question. This is candidate discovery, not deepening of already-ranked topics, another intake, or proof that more or better topics will result.
@@ -233,7 +239,7 @@ If the rendered status is `insufficient` or `no-topics`, or every generated cand
 - distinguish insufficient historical evidence from candidates suppressed as unsupported, covered without an incremental contribution, completed, duplicated, or unverifiable
 - do not claim that the historical pattern was insufficient when the actual reason is that no candidate passed the eligibility gate
 - give one concise explanation of the checked suppression reason without repeating suppressed topic titles
-- when the actual result is insufficient historical evidence, say that broader historical analysis did not find a sufficiently repeated pattern; keep that wording historical-first instead of treating current-session scarcity as the default explanation
+- for an explicit session, say what the available summaries for that session did not establish. For default historical analysis with insufficient evidence, say that broader historical analysis did not find a sufficiently repeated pattern; keep that wording historical-first instead of treating current-session scarcity as the default explanation
 - add one short actionable next step from the rendered `no_topics_message`, `no_topics_details`, or `recommended_next_step` only when relevant to the actual result
 - if the strongest remaining signal is only a narrow historical pattern such as `2 trace / 1 session / 1 shard`, say that it is too narrow to count as broader historical review
 - do not treat durable memory or governance context alone as enough to propose a live candidate

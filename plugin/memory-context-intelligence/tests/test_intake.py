@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import subprocess
 import tempfile
 import textwrap
 import unittest
@@ -113,6 +115,140 @@ class ScopedIntakeTests(unittest.TestCase):
                         report = intake.build_report(intake.parse_args(controls + extra))
                         self.assertEqual(report["status"], "unavailable")
                         discover.assert_not_called()
+
+    def test_calendar_session_reads_past_nonmatching_day_even_with_one_record(self) -> None:
+        days = ["2026-05-20", "2026-05-19", "2026-05-18"]
+        root = self.home_root
+        for day in ["2026-05-21", *days, "2026-05-17"]:
+            text = "### 09:00\n<!-- session:other turn:o transcript:other.jsonl -->\n- matching other\n"
+            if day != days[0]:
+                text += f"### 10:00\n<!-- session:origin turn:t transcript:origin.jsonl -->\n- matching {day}\n"
+            (root / f"{day}.md").write_text(text, encoding="utf-8")
+        args = intake.parse_args([
+            "--memory-root", str(root), "--window-days", "3", "--current-day", days[0],
+            "--session-id", "origin", "--max-records", "1", "--scope", "matching",
+        ])
+        with mock.patch.object(intake.Path, "cwd", return_value=root), mock.patch.object(
+            intake, "retrieve_memsearch_backed_session_records", return_value=([], {})
+        ) as recall:
+            report = intake.build_report(args)
+        self.assertEqual(report["coverage"]["read_days"], days)
+        self.assertEqual([r["content"] for r in report["records"]], ["- matching 2026-05-19"])
+        self.assertEqual(report["coverage"]["session_seen_days"], days[1:])
+        self.assertEqual(report["coverage"]["sampled_days"], [days[1]])
+        self.assertEqual(report["coverage"]["sampled_refs_by_day"], {days[1]: ["excerpt-001"]})
+        self.assertTrue(report["coverage"]["sampling_limited"])
+        self.assertIsNone(report["scope"]["day_shard"])
+        self.assertFalse(report["scope"]["same_day_widened"])
+        self.assertFalse(report["source"]["fallback_used"])
+        recall.assert_not_called()
+
+    def test_calendar_session_keeps_recent_exchange_in_source_order_across_busy_days(self) -> None:
+        days = [(FrozenDate.today() - timedelta(days=i)).isoformat() for i in range(7)]
+        root = self.home_root
+        for day in days:
+            (root / f"{day}.md").write_text(
+                "### 09:00\n<!-- session:origin turn:intro transcript:origin.jsonl -->\n- Earlier context\n"
+                "### 10:00\n<!-- session:origin turn:report transcript:origin.jsonl -->\n"
+                "- Assistant: I skipped the check. " + "detail " * 200 + "\n" + "- Other detail\n" * 12
+                + "### 11:00\n<!-- session:origin turn:question transcript:origin.jsonl -->\n- User: Who chose to skip it?\n"
+                "### 12:00\n<!-- session:origin turn:answer transcript:origin.jsonl -->\n- Assistant: I did.\n",
+                encoding="utf-8",
+            )
+        controls = ["--memory-root", str(root), "--window-days", "7", "--current-day", days[0]]
+        with mock.patch.object(intake.Path, "cwd", return_value=root), mock.patch.object(
+            intake, "retrieve_memsearch_backed_session_records", return_value=([], {})
+        ):
+            report = intake.build_report(intake.parse_args(controls + ["--session-id", "origin"]))
+            capped = intake.build_report(intake.parse_args(controls + ["--session-id", "origin", "--max-records", "8"]))
+            historical = intake.build_report(intake.parse_args(controls))
+        self.assertEqual(len(report["records"]), 21)
+        self.assertLessEqual(sum(len(r["content"]) for r in report["records"]), 6000)
+        self.assertEqual(report["coverage"]["sampled_days"], days)
+        for day in days:
+            records = [r for r in report["records"] if r["shard"] == f"{day}.md"]
+            self.assertEqual([r["turn_id"] for r in records], ["report", "question", "answer"])
+            self.assertTrue(records[0]["content"].startswith("- Assistant: I skipped"))
+            self.assertEqual([r["content"] for r in records[1:]], ["- User: Who chose to skip it?", "- Assistant: I did."])
+            self.assertEqual(report["coverage"]["sampled_refs_by_day"][day], [r["ref"] for r in records])
+        self.assertTrue(report["coverage"]["content_truncated_refs"])
+        self.assertEqual(len(capped["records"]), 8)
+        self.assertEqual(capped["coverage"]["sampled_days"], days)
+        self.assertEqual(len(historical["records"]), 8)
+
+    def test_calendar_session_obeys_policy_limits_and_keeps_single_day_overrides(self) -> None:
+        root = self.home_root
+        self.write_historical_shards(root)
+        config = root / "policy.json"
+        config.write_text('{"analysis":{"source_policy":{"max_historical_shards":2,"allow_same_day_widening":true},'
+                          '"scope_policy":{"default_scope_mode":"session","scope_session_id":"session-d"}}}')
+        base = ["--memory-root", str(root), "--config", str(config)]
+        window = ["--window-days", "5", "--current-day", "2026-05-20"]
+        session = ["--session-id", "session-d"]
+        with mock.patch.object(intake.Path, "cwd", return_value=root), mock.patch.object(
+            intake, "retrieve_memsearch_backed_session_records", return_value=([], {})
+        ):
+            for extra, day in [
+                (window, "2026-05-20"), (session, "2026-05-20"),
+                (window + session + ["--day", "2026-05-19"], "2026-05-19"),
+                (window + session + ["--lookback-minutes", "60"], "2026-05-20"),
+                (window + session + ["--allow-same-day-widening"], "2026-05-20"),
+            ]:
+                with self.subTest(extra=extra):
+                    report = intake.build_report(intake.parse_args(base + extra))
+                    self.assertEqual(report["coverage"]["read_days"], [day])
+            report = intake.build_report(intake.parse_args(base + window + session + ["--scope", "absent"]))
+            self.assertEqual(report["source_policy"]["max_historical_shards"], 2)
+            self.assertTrue(report["source_policy"]["policy_limited"])
+            self.assertEqual(report["coverage"]["read_days"], ["2026-05-20", "2026-05-19"])
+            self.assertEqual(report["coverage"]["shard_limited_days"], ["2026-05-18", "2026-05-17", "2026-05-16"])
+            self.assertEqual(report["coverage"]["session_seen_days"], ["2026-05-19"])
+            self.assertEqual(report["coverage"]["sampled_refs_by_day"], {})
+            self.assertEqual(report["records"], [])
+            self.assertFalse(report["scope"]["same_day_widened"])
+            for policy in [
+                '{', '[]', '{"analysis":null}', '{"analysis":{"source_policy":[]}}',
+                '{"analysis":{"source_policy":{"enabled_source_classes":["governance_context"]}}}',
+                '{"analysis":{"source_policy":{"enabled_source_classes":[]}}}',
+                '{"analysis":{"source_policy":{"enabled_source_classes":["unknown"]}}}',
+                '{"analysis":{"source_policy":{"enabled_source_classes":["trace_evidence","unknown"]}}}',
+                '{"analysis":{"source_policy":{"max_historical_shards":"bad"}}}',
+                '{"analysis":{"source_policy":{"max_historical_shards":null}}}',
+                '{"analysis":{"source_policy":{"max_historical_shards":2.5}}}',
+                '{"analysis":{"source_policy":{"max_historical_shards":1e999}}}',
+                '{"analysis":{"source_policy":{"allow_same_day_widening":"false"}}}',
+                b'\xff',
+            ]:
+                with self.subTest(policy=policy):
+                    original = policy if isinstance(policy, bytes) else policy.encode()
+                    config.write_bytes(original)
+                    restricted = intake.build_report(intake.parse_args(base + window + session))
+                    self.assertEqual(restricted["coverage"]["read_days"], ["2026-05-20"])
+                    self.assertFalse(restricted["records"])
+                    self.assertTrue(restricted["source_policy"]["policy_limited"])
+                    self.assertIn("one day", restricted["source_policy"]["policy_note"].lower())
+                    self.assertEqual(config.read_bytes(), original)
+
+            for policy, count in [({}, 5), ({"max_historical_shards": "2"}, 2)]:
+                with self.subTest(policy=policy):
+                    config.write_text(json.dumps({"analysis": {"source_policy": policy}}))
+                    allowed = intake.build_report(intake.parse_args(base + window + session))
+                    self.assertEqual(len(allowed["coverage"]["read_days"]), count)
+                    self.assertEqual(allowed["coverage"]["sampled_days"], ["2026-05-19"])
+
+    def test_calendar_session_does_not_reattribute_bullets_before_a_new_anchor(self) -> None:
+        root = self.home_root
+        (root / "2026-05-20.md").write_text(
+            "### 10:00\n<!-- session:other turn:a transcript:other.jsonl -->\n- Other session\n"
+            "<!-- session:origin turn:b transcript:origin.jsonl -->\n- Requested evidence\n"
+        )
+        with mock.patch.object(intake.Path, "cwd", return_value=root), mock.patch.object(
+            intake, "retrieve_memsearch_backed_session_records", return_value=([], {})
+        ):
+            report = intake.build_report(intake.parse_args([
+                "--memory-root", str(root), "--window-days", "7", "--current-day", "2026-05-20", "--session-id", "origin",
+            ]))
+        self.assertEqual([r["content"] for r in report["records"]], ["- Requested evidence"])
 
     def test_historical_default_reads_multiple_recent_cross_session_shards(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -525,7 +661,8 @@ class ScopedIntakeTests(unittest.TestCase):
             self.assertEqual(report["status"], "insufficient")
             self.assertFalse(report["scope"]["same_day_widened"])
             self.assertEqual(report["records"], [])
-            self.assertIn("current-session slice", " ".join(report["notes"]).lower())
+            self.assertIn("requested session slice", " ".join(report["notes"]).lower())
+            self.assertNotIn("current-session", " ".join(report["notes"]).lower())
             self.assertNotIn("same-day widening was applied", " ".join(report["notes"]).lower())
 
     def test_same_day_widening_requires_explicit_opt_in_after_session_slice_is_insufficient(self) -> None:
@@ -553,6 +690,54 @@ class ScopedIntakeTests(unittest.TestCase):
             self.assertEqual([record["session_id"] for record in report["records"]], ["other-session"])
             self.assertEqual([record["time"] for record in report["records"]], ["17:05"])
             self.assertIn("same-day widening", " ".join(report["notes"]).lower())
+
+    def test_calendar_session_expands_only_hits_bound_to_the_selected_shard(self) -> None:
+        root = self.home_root / "memory"
+        root.mkdir()
+        self.write_day_shard(root)
+        shard = root / "2026-05-20.md"
+        args = intake.parse_args([
+            "--memory-root", str(root), "--window-days", "1", "--current-day", shard.stem,
+            "--session-id", "current-session",
+        ])
+        expanded = "### 15:57\n<!-- session:current-session turn:t2 transcript:current.jsonl -->\n- Recalled text\n"
+        for source, accepted in [
+            (str(shard), True), ("memory/2026-05-20.md", True), ("other/2026-05-20.md", False),
+            ("memory/2026-05-19.md", False), (None, False), (42, False),
+        ]:
+            hits = [{"source": source, "chunk_hash": "fixture"}]
+            with self.subTest(source=source), mock.patch.object(intake.Path, "cwd", return_value=self.home_root), mock.patch.object(
+                intake.subprocess, "run", side_effect=[
+                    subprocess.CompletedProcess([], 0, json.dumps(hits)),
+                    subprocess.CompletedProcess([], 0, expanded),
+                ],
+            ) as command:
+                report = intake.build_report(args)
+                self.assertEqual(command.call_count, 2 if accepted else 1)
+                self.assertEqual(report["source"]["fallback_used"], not accepted)
+                self.assertEqual(report["coverage"]["sampled_days"], [shard.stem])
+                self.assertEqual(report["records"][0]["content"], "- Recalled text" if accepted else "- current session old context")
+
+    def test_calendar_session_recall_cannot_bypass_a_partial_or_failed_read(self) -> None:
+        root = self.home_root
+        self.write_day_shard(root)
+        args = intake.parse_args([
+            "--memory-root", str(root), "--window-days", "1", "--current-day", "2026-05-20",
+            "--session-id", "current-session", "--max-shard-bytes", "1024",
+        ])
+        with (root / "2026-05-20.md").open("a", encoding="utf-8") as stream:
+            stream.write("- outside session\n" * 100)
+        with mock.patch.object(intake.Path, "cwd", return_value=root), mock.patch.object(
+            intake, "retrieve_memsearch_backed_session_records", return_value=([], {})
+        ) as recall:
+            partial = intake.build_report(args)
+            with mock.patch.object(intake, "read_bounded_text", side_effect=OSError("unreadable fixture")):
+                failed = intake.build_report(args)
+        self.assertEqual(partial["coverage"]["byte_truncated_days"], ["2026-05-20"])
+        self.assertTrue(partial["records"])
+        self.assertEqual(failed["coverage"]["unreadable_days"], ["2026-05-20"])
+        self.assertEqual(failed["records"], [])
+        recall.assert_not_called()
 
     def test_current_session_prefers_memsearch_backed_retrieval_when_available(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

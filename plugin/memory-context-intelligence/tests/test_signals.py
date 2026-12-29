@@ -49,6 +49,19 @@ class SignalGenerationTests(unittest.TestCase):
         self.assertTrue(report["topic_candidates"])
         self.assertEqual(report["source"]["freshness"]["classification"], "stale")
 
+    def test_calendar_session_scope_does_not_imply_current_session_confirmation(self) -> None:
+        source = intake_report(records=[
+            {"content": "Approval was required but recovery was missing.", "source_classes": ["trace_evidence"],
+             "shard": "2026-05-19.md", "session_id": "origin"},
+        ])
+        for basis in ("explicit-session", "explicit-day-and-session"):
+            source["scope"].update(basis=basis, session_id="origin")
+            for caller, confirmation in [("fork", "historical-only"), ("origin", "confirmed-in-current-session")]:
+                with self.subTest(basis=basis, caller=caller), mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": caller}):
+                    signal = signals.build_report(source)["ranked_signals"][0]
+                    self.assertEqual(signal["source_scope_label"], "explicit-session-slice")
+                    self.assertEqual(signal["current_session_confirmation"], confirmation)
+
     def test_signal_and_candidate_references_match_the_intake_evidence_owner(self) -> None:
         report = signals.build_report(intake_report(records=[
             {"ref": "excerpt-001", "content": "- Approval was required but the recovery path remained missing.", "source_classes": ["trace_evidence"], "shard": "2026-05-19.md", "session_id": "session-a"},

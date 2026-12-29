@@ -514,7 +514,7 @@ def source_scope_label(cluster: dict[str, Any], intake_report: dict[str, Any]) -
     basis = (intake_report.get("scope") or {}).get("basis")
     current_label = current_session_confirmation_label(cluster, os.environ.get("CLAUDE_CODE_SESSION_ID"))
     if basis in {"explicit-session", "explicit-day-and-session"}:
-        return "explicit-current-session-slice"
+        return "explicit-session-slice"
     if basis == "explicit-day":
         return "explicit-day-slice"
     if current_label == "confirmed-in-current-session":

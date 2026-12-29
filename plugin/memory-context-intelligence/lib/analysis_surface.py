@@ -48,7 +48,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--mode", choices=["incremental", "catch-up"], default="incremental")
     parser.add_argument("--continue-run", help="Continue only after acknowledging the preceding batch of this catch-up run.")
     parser.add_argument("--state", type=Path, default=default_state_path())
-    parser.add_argument("--max-records", type=int, default=8)
+    parser.add_argument("--max-records", type=int)
     parser.add_argument("--max-chars", type=int, default=6000)
     parser.add_argument("--max-shard-bytes", type=int, default=65536)
     parser.add_argument(
@@ -170,7 +170,17 @@ def analysis_window_report(
         "supplemental_pass_used": pass_used,
     }
     if isinstance(intake.get("coverage"), dict):
-        report["coverage"] = intake["coverage"]
+        coverage = intake["coverage"]
+        if intake.get("status") == "stale":
+            # Dormant results retain read observations but send no excerpts to discovery.
+            coverage = {
+                **coverage,
+                "sampled_days": [],
+                "sampled_refs_by_day": {},
+                "content_truncated_refs": [],
+                "unsampled_days": [day for day in coverage["read_days"] if day not in coverage["empty_days"]],
+            }
+        report["coverage"] = coverage
     if supplemental:
         report["exclusive_boundary_day"] = exclusive_boundary_day
         report["supplemental_intake_status"] = intake.get("status")
@@ -213,8 +223,11 @@ def blocked_payload(
     return payload
 
 
-def run_json_command(command: list[str]) -> tuple[subprocess.CompletedProcess[str], dict[str, Any] | None]:
-    result = subprocess.run(command, capture_output=True, text=True)
+def run_json_command(
+    command: list[str], *, caller_session_id: str | None = None,
+) -> tuple[subprocess.CompletedProcess[str], dict[str, Any] | None]:
+    env = None if caller_session_id is None else dict(os.environ, CLAUDE_CODE_SESSION_ID=caller_session_id)
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
     if result.returncode != 0:
         return result, None
     return result, json.loads(result.stdout)
@@ -544,10 +557,11 @@ def main(argv: list[str] | None = None) -> int:
             "checkpoint": progress_context["entry"]["position"],
             "endpoint": progress_context["endpoint"],
         }), encoding="utf-8")
-        cmd_intake += [
-            "--progress-request", str(request_path), "--max-records", str(args.max_records),
-            "--max-chars", str(args.max_chars), "--max-shard-bytes", str(args.max_shard_bytes),
-        ]
+        cmd_intake += ["--progress-request", str(request_path)]
+    # Intake selects the record default after it knows the eligible days.
+    if args.max_records is not None:
+        cmd_intake += ["--max-records", str(args.max_records)]
+    cmd_intake += ["--max-chars", str(args.max_chars), "--max-shard-bytes", str(args.max_shard_bytes)]
     intake_result, intake = run_json_command(cmd_intake)
     if intake is None:
         emit_result(
@@ -575,8 +589,23 @@ def main(argv: list[str] | None = None) -> int:
         emit_result(blocked_payload(batch.get("reason") or "No complete record batch fits the current budget.", memory_root, scope_text))
         return 0
 
+    scope_session_id = intake.get("scope", {}).get("session_id")
+    caller_session_id = args.session_id
+    if scope_session_id and caller_session_id:
+        session_relation = "same-session" if scope_session_id == caller_session_id else "different-session"
+    else:
+        session_relation = "not-confirmed"
+    session_context = {
+        "scope_day_shard": intake.get("scope", {}).get("day_shard"),
+        "session_roles": {
+            "scope": "evidence-filter" if scope_session_id else "not-selected",
+            "caller": "invoking-session" if caller_session_id else "not-provided",
+            "relation": session_relation,
+        },
+    }
     if intake.get("status") == "stale":
         payload = {
+            **session_context,
             "registered_operator_surface": REGISTERED_OPERATOR_SURFACE,
             "bare_alias_runtime_proof": RUNTIME_PROOF_NOTE,
             "analysis_request_present": True,
@@ -600,11 +629,14 @@ def main(argv: list[str] | None = None) -> int:
                 pass_attempted=True,
                 pass_used=True,
             )
+        elif scope_session_id:
+            payload["analysis_window"] = analysis_window_report(intake, supplemental=False)
         emit_result(payload)
         return 0
 
     if intake.get("status") == "unavailable":
         payload = {
+            **session_context,
             "registered_operator_surface": REGISTERED_OPERATOR_SURFACE,
             "bare_alias_runtime_proof": RUNTIME_PROOF_NOTE,
             "analysis_request_present": True,
@@ -627,11 +659,13 @@ def main(argv: list[str] | None = None) -> int:
                 pass_attempted=True,
                 pass_used=False,
             )
+        elif scope_session_id:
+            payload["analysis_window"] = analysis_window_report(intake, supplemental=False)
         emit_result(payload)
         return 0
 
     cmd_signals = ["bash", str(RUNTIME_BIN), "signals", "--intake-report", str(intake_path)]
-    signals_result, signals = run_json_command(cmd_signals)
+    signals_result, signals = run_json_command(cmd_signals, caller_session_id=args.session_id)
     if signals is None:
         emit_result(
             blocked_payload(
@@ -685,7 +719,7 @@ def main(argv: list[str] | None = None) -> int:
     if scope_report.get("basis") == "explicit-day-and-session":
         scope_basis = "explicit day + session slice"
     elif scope_report.get("basis") == "explicit-session":
-        scope_basis = "explicit current-session slice"
+        scope_basis = "explicit session slice"
     elif scope_report.get("basis") == "explicit-day":
         scope_basis = "explicit day slice"
     elif scope_report.get("basis") == "config-default-day":
@@ -743,8 +777,7 @@ def main(argv: list[str] | None = None) -> int:
             pass_attempted=bool(args.older_than_day),
             pass_used=bool(args.older_than_day),
         ),
-        "scope_day_shard": scope_report.get("day_shard") or args.current_day,
-        "scope_session_id": args.session_id,
+        **session_context,
         "scope_lookback_minutes": lookback_minutes,
         "same_day_widened": scope_report.get("same_day_widened", False),
         "retrieval_mode": intake.get("source", {}).get("retrieval_mode"),
@@ -788,7 +821,7 @@ def main(argv: list[str] | None = None) -> int:
             "continuation_command": shlex.join([
                 str(RUNTIME_BIN), "analysis-surface", "--arguments", "", "--continue-run", binding["run_id"],
                 "--window-days", str(args.window_days), "--current-day", args.current_day,
-                "--max-records", str(args.max_records), "--max-chars", str(args.max_chars),
+                "--max-records", str(intake["limits"]["max_records"]), "--max-chars", str(args.max_chars),
                 "--max-shard-bytes", str(args.max_shard_bytes), *common,
                 *(["--config", explicit_config_path] if explicit_config_path else []),
             ]) if binding["mode"] == "catch-up" else None,

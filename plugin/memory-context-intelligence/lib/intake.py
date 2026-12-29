@@ -107,7 +107,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--session-id",
-        help="Restrict intake to one session id inside the selected day shard before any optional widening.",
+        help="Restrict intake to one session within the calendar window or selected day.",
     )
     parser.add_argument(
         "--lookback-minutes",
@@ -120,10 +120,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         dest="allow_same_day_widening",
         default=False,
-        help="Allow same-day widening after a scoped current-session slice is insufficient.",
+        help="Allow same-day widening after a requested session slice is insufficient.",
     )
     parser.add_argument("--max-shards", type=int, default=10, help="Daily shards to consider, capped at 10.")
-    parser.add_argument("--max-records", type=int, default=8, help="Sample records to emit, capped at 50.")
+    parser.add_argument("--max-records", type=int, help="Sample records to emit (1–50); default 8 or 3 per selected day for calendar session inspection, whichever is greater.")
     parser.add_argument("--max-chars", type=int, default=6000, help="Total emitted sample characters, capped at 20000.")
     parser.add_argument(
         "--max-shard-bytes",
@@ -261,8 +261,21 @@ def build_source_policy_state(
     requested_same_day_widening = bool(loaded_policy["requested_same_day_widening"])
     explicit_same_day_widening = bool(getattr(args, "allow_same_day_widening", False))
     effective_same_day_widening = explicit_same_day_widening or (requested_same_day_widening and not explicit_narrow)
+    calendar_session_requested = (
+        active_scope_basis == "explicit-session"
+        and getattr(args, "window_days", None) is not None
+        and lookback_minutes is None
+        and not effective_same_day_widening
+    )
+    calendar_session = (
+        calendar_session_requested and loaded_policy["source_policy_valid"]
+        and "trace_evidence" in loaded_policy["enabled_source_classes"]
+    )
+    shard_cap_applies = loaded_policy["max_historical_shards"] is not None and (
+        calendar_session or active_scope_basis in {"historical-default", "supplemental-historical-window"}
+    )
     effective_max_historical_shards = max_shards
-    if active_scope_basis in {"historical-default", "supplemental-historical-window"} and loaded_policy["max_historical_shards"] is not None:
+    if shard_cap_applies:
         effective_max_historical_shards = min(max_shards, int(loaded_policy["max_historical_shards"]))
 
     limitation_notes: list[str] = []
@@ -270,26 +283,33 @@ def build_source_policy_state(
         limitation_notes.append(
             f"Config policy limited this run to {' + '.join(loaded_policy['enabled_source_classes'])}."
         )
-    if active_scope_basis in {"historical-default", "supplemental-historical-window"} and loaded_policy["max_historical_shards"] is not None:
-        scope_label = "Historical-default" if active_scope_basis == "historical-default" else "Supplemental historical"
+    if shard_cap_applies:
+        scope_label = {
+            "historical-default": "Historical-default",
+            "supplemental-historical-window": "Supplemental historical",
+            "explicit-session": "Calendar session",
+        }[active_scope_basis]
         limitation_notes.append(
             f"{scope_label} shard selection was capped at {effective_max_historical_shards} shard(s)."
         )
-    if requested_same_day_widening and not explicit_same_day_widening:
+    if calendar_session_requested and not calendar_session:
+        reason = "Trace evidence is disabled" if loaded_policy["source_policy_valid"] else "Source policy is invalid or unreadable"
+        limitation_notes.append(f"{reason}; session inspection is limited to one day.")
+    elif requested_same_day_widening and not explicit_same_day_widening:
         if effective_same_day_widening:
             limitation_notes.append("Config policy enabled same-day widening for implicit runs.")
         else:
             limitation_notes.append("Config requested same-day widening, but this explicit narrow run stayed narrow.")
 
-    if loaded_policy["errors"]:
+    if limitation_notes:
+        policy_note = " ".join(limitation_notes)
+    elif loaded_policy["errors"]:
         policy_note = (
             "Config file could not be loaded; runtime defaults remain active. Error: "
             + "; ".join(str(item) for item in loaded_policy["errors"])
         )
     elif not loaded_policy["loaded"]:
         policy_note = "No config file was loaded; runtime defaults remain active."
-    elif limitation_notes:
-        policy_note = " ".join(limitation_notes)
     else:
         policy_note = "Config file loaded without changing the active source-policy limits."
 
@@ -300,6 +320,7 @@ def build_source_policy_state(
         "effective_source_classes": list(loaded_policy["enabled_source_classes"]),
         "requested_same_day_widening": requested_same_day_widening,
         "effective_same_day_widening": effective_same_day_widening,
+        "calendar_session": calendar_session,
         "max_historical_shards": effective_max_historical_shards,
         "policy_limited": bool(limitation_notes),
         "policy_note": policy_note,
@@ -634,7 +655,11 @@ def retrieve_memsearch_backed_session_records(
 
     metadata["search_hits"] = len(search_hits)
     expanded_entries: list[dict[str, Any]] = []
+    selected_source = resolve_path(shard)
     for hit in search_hits[: max(1, min(max_records, len(search_hits)))]:
+        hit_source = hit.get("source") if isinstance(hit, dict) else None
+        if not isinstance(hit_source, str) or project_dir / hit_source != selected_source:
+            continue
         chunk_hash = hit.get("chunk_hash")
         if not chunk_hash:
             continue
@@ -659,9 +684,7 @@ def retrieve_memsearch_backed_session_records(
                 )
             continue
         metadata["expanded_chunks"] += 1
-        hit_source = hit.get("source")
-        source_path = Path(hit_source) if isinstance(hit_source, str) and hit_source else shard
-        expanded_entries.extend(parse_record_entries(source_path, expand_completed.stdout))
+        expanded_entries.extend(parse_record_entries(shard, expand_completed.stdout))
 
     if not expanded_entries:
         return [], metadata
@@ -789,12 +812,13 @@ def select_daily_shards(
     allow_same_day_widening: bool,
     max_shards: int,
     older_than_day: str | None = None,
+    calendar_session: bool = False,
 ) -> list[Path]:
     if older_than_day:
         return [path for path in shards if path.stem < older_than_day][:max_shards]
     if day_shard:
         return [path for path in shards if path.stem == day_shard][:1]
-    if session_id or lookback_minutes is not None or allow_same_day_widening:
+    if (session_id and not calendar_session) or lookback_minutes is not None or allow_same_day_widening:
         return shards[:1]
     return shards[:max_shards]
 
@@ -856,6 +880,8 @@ def parse_record_entries(shard: Path, text: str) -> list[dict[str, Any]]:
             continue
         anchor_match = ANCHOR_RE.search(stripped)
         if anchor_match:
+            flush()
+            current_bullets = []
             current_session_id = anchor_match.group(1)
             current_turn_id = anchor_match.group(2)
             current_transcript = anchor_match.group(3)
@@ -897,7 +923,9 @@ def interleave_records(groups: list[list[dict[str, Any]]]) -> list[dict[str, Any
     return [record for batch in zip_longest(*groups) for record in batch if record is not None]
 
 
-def balanced_record_order(candidates: list[tuple[int, dict[str, Any]]]) -> list[dict[str, Any]]:
+def balanced_record_order(
+    candidates: list[tuple[int, dict[str, Any]]], *, recent_entries_first: bool = False,
+) -> list[dict[str, Any]]:
     days: dict[str, dict[str | None, dict[int, list[dict[str, Any]]]]] = {}
     for entry_index, record in candidates:
         sessions = days.setdefault(record["shard"], {})
@@ -905,7 +933,10 @@ def balanced_record_order(candidates: list[tuple[int, dict[str, Any]]]) -> list[
         entries.setdefault(entry_index, []).append(record)
     day_records: list[list[dict[str, Any]]] = []
     for sessions in days.values():
-        session_records = [interleave_records(list(entries.values())) for entries in sessions.values()]
+        session_records = [
+            interleave_records(list(reversed(entries.values())) if recent_entries_first else list(entries.values()))
+            for entries in sessions.values()
+        ]
         day_records.append(interleave_records(session_records))
     return interleave_records(day_records)
 
@@ -917,6 +948,7 @@ def flatten_entries(
     max_chars: int,
     *,
     balanced: bool = False,
+    recent_entries_first: bool = False,
 ) -> tuple[list[dict[str, Any]], bool, int]:
     candidates: list[tuple[int, dict[str, Any]]] = []
     normalized_filters = [item.lower() for item in scope_filters if item.strip()]
@@ -939,8 +971,14 @@ def flatten_entries(
                     "content_truncated": bool(entry.get("last_bullet_truncated") and bullet_index == len(entry["bullet_lines"]) - 1),
                 })
             )
-    ordered = balanced_record_order(candidates) if balanced else [record for _, record in candidates]
+    ordered = (
+        balanced_record_order(candidates, recent_entries_first=recent_entries_first)
+        if balanced else [record for _, record in candidates]
+    )
     selected = ordered[:max_records]
+    if recent_entries_first:
+        # Budget short excerpts first so early reports cannot consume their share.
+        selected.sort(key=lambda record: len(record["content"]))
     records: list[dict[str, Any]] = []
     emitted_chars = 0
     truncated_by_limits = len(ordered) > len(selected)
@@ -962,6 +1000,10 @@ def flatten_entries(
             truncated_by_limits = True
         records.append(record)
         emitted_chars += len(record["content"])
+    if recent_entries_first:
+        # Recover source order without merging distinct but identical bullets.
+        selected_ids = {id(record) for record in records}
+        records = [record for _, record in candidates if id(record) in selected_ids]
     return records, truncated_by_limits, emitted_chars
 
 
@@ -1010,7 +1052,10 @@ def collect_records_from_entries(
     if session_id:
         primary_entries = [entry for entry in primary_entries if entry.get("session_id") == session_id]
     primary_entries = filter_entries_by_lookback(primary_entries, lookback_minutes)
-    records, primary_truncated, emitted_chars = flatten_entries(primary_entries, scope_filters, max_records, max_chars, balanced=balanced)
+    records, primary_truncated, emitted_chars = flatten_entries(
+        primary_entries, scope_filters, max_records, max_chars,
+        balanced=balanced, recent_entries_first=balanced and bool(session_id),
+    )
 
     same_day_widened = False
     if session_id and allow_same_day_widening and not records:
@@ -1053,7 +1098,11 @@ def collect_records(
         "source_prefix": None,
     }
 
-    if session_id and len(shards) == 1:
+    if session_id:
+        read_coverage["session_seen_days"] = list(dict.fromkeys(
+            Path(entry["shard"]).stem for entry in entries if entry["session_id"] == session_id
+        ))
+    if session_id and len(shards) == 1 and not errors and not truncated_by_limits:
         memsearch_records, memsearch_metadata = retrieve_memsearch_backed_session_records(
             shards[0],
             session_id,
@@ -1252,7 +1301,7 @@ def collect_progressive_records(
 def build_report(args: argparse.Namespace) -> dict[str, Any]:
     memory_root_value, memory_root_source = resolve_memory_root(args)
     max_shards = clamp(args.max_shards, 1, 10)
-    max_records = clamp(args.max_records, 1, 50)
+    max_records = 8 if args.max_records is None else clamp(args.max_records, 1, 50)
     max_chars = clamp(args.max_chars, 256, 20000)
     max_shard_bytes = clamp(args.max_shard_bytes, 1024, 262144)
     max_age_days = max(0, args.max_age_days)
@@ -1433,6 +1482,8 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
     )
     if balanced_sampling:
         effective_max_shards = min(effective_max_shards, max_records)
+    # A day without the requested session costs a read, not a record slot.
+    calendar_session = source_policy_state["calendar_session"]
     selected_shards = select_daily_shards(
         shards,
         day_shard=day_shard,
@@ -1441,7 +1492,10 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         allow_same_day_widening=allow_same_day_widening,
         max_shards=effective_max_shards,
         older_than_day=older_than_day,
+        calendar_session=calendar_session,
     )
+    if calendar_session and args.max_records is None:
+        max_records = max(max_records, 3 * len(selected_shards))
     latest_shard = selected_shards[0] if older_than_day and selected_shards else (shards[0] if shards else None)
     latest_date = parse_shard_date(latest_shard) if latest_shard else None
     latest_mtime = (
@@ -1464,7 +1518,7 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
             session_id=session_id,
             lookback_minutes=lookback_minutes,
             allow_same_day_widening=allow_same_day_widening,
-            balanced=balanced_sampling,
+            balanced=balanced_sampling or calendar_session,
         )
     else:
         records = progressive_batch["records"]
@@ -1478,12 +1532,20 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         }
     effective_source_classes = list(source_policy_state["effective_source_classes"])
     records = filter_records_for_source_policy(records, effective_source_classes)
+    sampled_refs_by_day: dict[str, list[str]] = {}
     for index, record in enumerate(records, start=1):
         if "trace_evidence" in record["source_classes"]:
             record["ref"] = f"excerpt-{index:03d}"
+            sampled_refs_by_day.setdefault(Path(record["shard"]).stem, []).append(record["ref"])
     selected_days = [path.stem for path in selected_shards]
-    sampled_days = list(dict.fromkeys(Path(record["shard"]).stem for record in records))
+    sampled_days = list(sampled_refs_by_day)
     coverage = dict(retrieval_metadata["coverage"])
+    if calendar_session:
+        coverage["shard_limited_days"] = [path.stem for path in shards[len(selected_shards):]]
+    if session_id and "trace_evidence" in effective_source_classes:
+        coverage["sampled_refs_by_day"] = sampled_refs_by_day
+    else:
+        coverage.pop("session_seen_days", None)
     coverage.update({
         "selected_days": selected_days,
         "sampled_days": sampled_days,
@@ -1526,9 +1588,9 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         status = "insufficient"
         evidence_strength = "insufficient-observed-local"
         if session_id and allow_same_day_widening:
-            reason = "The current-session slice and same-day widening did not produce any bounded sample records for the requested scope."
+            reason = "The requested session slice and same-day widening did not produce any bounded sample records for the requested scope."
         elif session_id:
-            reason = "The current-session slice did not produce any bounded sample records for the requested scope."
+            reason = "The requested session slice did not produce any bounded sample records for the requested scope."
         else:
             reason = "Daily shards were discovered, but no bounded sample records matched the requested scope."
     elif freshness_classification == "stale" and not older_than_day and progressive_batch is None:
@@ -1548,21 +1610,21 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         )
     if day_shard:
         notes.append(f"Selected day shard: {day_shard}.")
-    elif selected_shards and (session_id or lookback_minutes is not None or allow_same_day_widening):
-        notes.append(f"Selected current/latest day shard: {selected_shards[0].stem}.")
+    elif len(selected_shards) == 1 and (session_id or lookback_minutes is not None or allow_same_day_widening):
+        notes.append(f"Selected day shard: {selected_shards[0].stem}.")
     if session_id:
-        notes.append("Current-session scope was applied before deeper analysis.")
+        notes.append("The requested session filter was applied before sampling.")
         if retrieval_metadata.get("retrieval_mode") == "memsearch-search-expand":
-            notes.append("Current-session retrieval used memsearch search → expand before returning bounded records.")
+            notes.append("Session retrieval used memsearch search → expand before returning bounded records.")
         elif retrieval_metadata.get("fallback_used"):
-            notes.append("Memsearch-backed current-session retrieval was unavailable or empty, so intake fell back to bounded raw day-shard filtering.")
+            notes.append("Memsearch-backed session retrieval was unavailable or empty, so intake fell back to bounded raw day-shard filtering.")
         memsearch_error = retrieval_metadata.get("memsearch_error")
         if memsearch_error:
             notes.append(f"Memsearch retrieval note: {memsearch_error}")
     if lookback_minutes is not None:
         notes.append(f"Same-day lookback window applied: last {lookback_minutes} minute(s).")
     if same_day_widened:
-        notes.append("Current-session slice was insufficient, so same-day widening was applied before returning records.")
+        notes.append("The requested session slice was insufficient, so same-day widening was applied before returning records.")
 
     return {
         "tool": "memory-context-intelligence",

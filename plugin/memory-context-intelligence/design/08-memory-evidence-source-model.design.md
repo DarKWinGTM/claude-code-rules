@@ -3,8 +3,8 @@
 ## 0) Document Control
 
 > **Parent Scope:** memory-context-intelligence plugin-local governed design chain
-> **Current Version:** 0.1.90
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5 (2026-11-10)
+> **Current Version:** 0.1.92
+> **Updated:** 2026-12-29
 > **Parent Design:** [design.md](design.md)
 
 ---
@@ -24,6 +24,10 @@ The selected correction makes intake the semantic evidence owner. Assign a run-l
 Exclude transcript paths, session IDs, shard/section locators, generated interpretations, and context-only records from the caller/worker evidence projection. Reuse intake minimization and retain caller sanitization before worker dispatch: remove remaining sensitive/unrelated details or omit an excerpt when sanitization would destroy its evidentiary meaning. The same references identify evidence for local semantic discovery, optional independent workers, and main-session verification. Workers acquire no new evidence and return zero candidates when supplied content cannot support a claim.
 
 This projection is not a new evidence class, persistent identifier, across-run provenance claim, eligibility decision, or promotion state. Report sampling/source-read limits separately from record-content truncation; neither a bounded excerpt nor a selected day means every historical record was analyzed. Missing or genuinely truncated decision evidence remains subject to the unchanged Phase075 fail-closed gate.
+
+For [07 session inspection](07-recall-scoping-and-time-window.design.md), `scope_session_id` identifies the evidence filter; `caller_session_id` identifies the invoking session. A session filter is not current-session confirmation. A multi-shard result has no single `scope_day_shard`. Report roles, not raw identifiers, to the operator.
+
+Caller-only `analysis_window.coverage` separates days omitted by the shard cap (`shard_limited_days`), selected/read days, days with a matching summary entry in the bytes read before text/record filtering (`session_seen_days`), and days with sampled evidence. `sampled_refs_by_day` maps dates to emitted trace refs after policy filtering, outside `topic_discovery_evidence`. Do not forward this map to workers. When stale input makes the wrapper dormant, retain read and session observations but count no days as represented in discovery and expose no excerpt or truncation refs. Unreadable files, byte limits, filters, sampling and content cuts limit negative claims. Day grouping and excerpt order are not proof of an exchange: use only explicit support in the summaries to connect a statement, objection and response. Do not reconstruct missing messages, treat summary bullets as verbatim turns, or infer repeated incidents from one session spanning days.
 
 | Source class | Current implemented input | Main purpose | Current role in promotion |
 |---|---|---|---|

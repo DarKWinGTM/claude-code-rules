@@ -104,32 +104,49 @@ def load_analysis_config_state(*, explicit_config_path: str | None, cwd: Path) -
         if config_path is not None:
             config_source = "auto-upward"
 
+    policy_container_valid = config_path is None
+    max_shards = None
     if config_path is not None:
         try:
             parsed = json.loads(config_path.read_text(encoding="utf-8"))
             if isinstance(parsed, dict):
-                analysis_block = parsed.get("analysis")
+                analysis_block = parsed.get("analysis", {})
                 if isinstance(analysis_block, dict):
-                    source_policy = analysis_block.get("source_policy")
+                    source_policy = analysis_block.get("source_policy", {})
                     if isinstance(source_policy, dict):
                         raw_source_policy = source_policy
+                        policy_container_valid = True
                     scope_policy = analysis_block.get("scope_policy")
                     if isinstance(scope_policy, dict):
                         raw_scope_policy = scope_policy
+            max_shards = normalize_max_historical_shards(raw_source_policy.get("max_historical_shards"))
             loaded = True
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, OverflowError) as exc:
             errors.append(str(exc))
 
+    # Normalization alone cannot distinguish omitted limits from malformed ones.
+    classes = raw_source_policy.get("enabled_source_classes")
+    widening = raw_source_policy.get("allow_same_day_widening", False)
+    source_policy_valid = (
+        policy_container_valid and not errors and isinstance(widening, bool)
+        and ("enabled_source_classes" not in raw_source_policy or (
+            isinstance(classes, list) and bool(classes) and all(item in SOURCE_CLASS_ORDER for item in classes)
+        ))
+        and ("max_historical_shards" not in raw_source_policy or (
+            type(raw_source_policy["max_historical_shards"]) in (int, str) and max_shards is not None
+        ))
+    )
     return {
         "loaded": loaded,
         "config_path": None if config_path is None else str(config_path),
         "config_source": config_source,
         "errors": errors,
+        "source_policy_valid": source_policy_valid,
         "scope_policy": normalize_scope_policy(raw_scope_policy),
         "source_policy": {
-            "effective_source_classes": normalize_source_classes(raw_source_policy.get("enabled_source_classes")),
-            "requested_same_day_widening": bool(raw_source_policy.get("allow_same_day_widening", False)),
-            "max_historical_shards": normalize_max_historical_shards(raw_source_policy.get("max_historical_shards")),
+            "effective_source_classes": normalize_source_classes(classes),
+            "requested_same_day_widening": bool(widening),
+            "max_historical_shards": max_shards,
         },
     }
 
@@ -141,6 +158,7 @@ def load_analysis_source_policy(*, explicit_config_path: str | None, cwd: Path) 
         "config_path": state["config_path"],
         "config_source": state["config_source"],
         "errors": state["errors"],
+        "source_policy_valid": state["source_policy_valid"],
         "enabled_source_classes": state["source_policy"]["effective_source_classes"],
         "requested_same_day_widening": state["source_policy"]["requested_same_day_widening"],
         "max_historical_shards": state["source_policy"]["max_historical_shards"],

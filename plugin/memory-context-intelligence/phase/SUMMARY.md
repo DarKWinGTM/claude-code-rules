@@ -1,9 +1,9 @@
 # Phase Summary - memory-context-intelligence
 
-> **Current Version:** 0.1.91
-> **Target Design:** [../design/design.md](../design/design.md) v0.1.91
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5 (2026-11-11)
-> **Status:** Phase075-01 package0.9.43 is released and locally installed; source/contract, bounded synthetic,21-file runtime and coordinated103-file public proof verified-in-scope
+> **Current Version:** 0.1.92
+> **Target Design:** [../design/design.md](../design/design.md) v0.1.92
+> **Updated:** 2026-12-29
+> **Status:** Phase078 calendar session inspection verified for source and local install `0.9.44`. Phase075-01 records the previous release, `0.9.43`.
 > **Full history:** [../changelog/changelog.md](../changelog/changelog.md)
 > **Rollover history:** [2026-08-09 movement](history/2026-08-09.md); [exact pre-rollover snapshot](history/2026-08-09-pre-rollover-SUMMARY.md)
 
@@ -26,11 +26,17 @@ The v0.1.79 Phase 013-01-04 correction is complete: both public skill versions a
 - `recall_evidence`, `durable_memory_context`, and `governance_context` remain supporting inputs
 - the user-scope config target remains `~/.claude/memory-context-intelligence.config.json`
 - prior released/installed0.9.42 extends the0.9.41 natural-language handoff with runtime calendar filtering, date-bound scope identity and frozen continuation. Native local update passed21-file runtime parity; the five later receipt documents are excluded from current cache/source parity. Legacy unrestricted pending is preserved, not resumed. Current and prior installation/reload/failure receipts remain in [Phase078](phase-078-incremental-analysis-progress.md); reload is user-owned
-- current released/installed0.9.43 changes only Skill eligibility, preserving the guided calendar/progress runtime. Source `9c76f5600ce5b5d607b4c0169809ef418e4c7650`, native21-file runtime parity and non-latest Release are verified; Mainv10.80 is latest. Reload remains user-owned; exact five cached-document exclusions are in [0.1.91](../changelog/v0.1.91-incremental-rule-enrichment.changelog.md)
+- prior release/install 0.9.43 changed only Skill eligibility, preserving the guided calendar/progress runtime. Source `9c76f5600ce5b5d607b4c0169809ef418e4c7650`, native 21-file runtime parity and non-latest Release were verified; Main v10.80 was latest at that checkpoint. Exact five cached-document exclusions are in [0.1.91](../changelog/v0.1.91-incremental-rule-enrichment.changelog.md)
 - candidate/additional output remains one selected topic per artifact
 - `TEMPLATE/PLUGIN/memory-context-intelligence/` remains historical projection-family evidence, not current runtime authority
 
-## Current selected phase
+## Latest source and installation verification
+
+### [Phase078 — calendar session inspection](phase-078-incremental-analysis-progress.md)
+
+[0.9.44 / 0.1.92](../changelog/v0.1.92-calendar-session-inspection.changelog.md) checks a requested session across eligible days without advancing progress. [07](../design/07-recall-scoping-and-time-window.design.md) defines the limits; [08](../design/08-memory-evidence-source-model.design.md) separates observations from excerpts. The 221 isolated tests, source and installed validators, local update, 21-file runtime comparison and installed wrapper fixtures passed. Synthetic Skill checks did not establish a decision gain. These checks involved no publication, reload, real corpus analysis or checkpoint mutation. Patch references: none.
+
+## Prior completed work
 
 ### Phase075-01 — incremental rule enrichment
 
@@ -90,7 +96,7 @@ The v0.1.79 Phase 013-01-04 correction is complete: both public skill versions a
 - **Lineage:** update current074 for the same capability/output/owner/install boundary; original emission013-01/setup073 fit failures remain history. Source and local-install gates are complete.
 - **Exclusions:** no corpus rerun/engine/store/new runtime agent capability, automatic writes/additional/Main/Product changes, settings restoration, paid model evaluation, current-session reload or publication. Existing identity/source and immutable0.9.31 retained.
 
-## Latest completed phase
+## Historical completion — Phase 013-01
 
 ### Phase 013-01 — deterministic standalone additional-stage emission
 
@@ -111,7 +117,7 @@ The v0.1.79 Phase 013-01-04 correction is complete: both public skill versions a
 
 | Phase | Status | Current meaning |
 |---|---|---|
-| 078 |0.9.42 source/publication/local-install gates complete | Guided1–14-calendar-day analysis, date-bound progress and frozen catch-up;22 public/21 runtime files verified; reload user-owned, recent analysis pending |
+| [078](phase-078-incremental-analysis-progress.md) | 0.9.44 source and local update verified | Cross-day session inspection without advancing progress. Prior 0.9.42 guided calendar, date-bound progress and frozen catch-up: 22 public / 21 runtime files verified. Reload and recent analysis remain separate. |
 | 013 | Completed baseline | Candidate packet and gated additional emitter; historical overwrite-capable behavior is not the 013-01 target policy |
 | 013-01 | Completed | Packages 0.9.30 and corrective 0.9.31 are immutable, released, and fresh-tag verified |
 | 017 | Planned / Deferred | Main RULES promotion-readiness audit; unchanged and not selected |
@@ -128,7 +134,7 @@ The complete phase map through Phase 073 remains preserved in [the exact pre-rol
 
 ## Selected design coverage
 
-The v0.1.78 runtime behavior remains delivered. Phase 013-01-04 must dispose the selected v0.1.79 corrective obligations:
+The v0.1.78 runtime behavior remains delivered. The following v0.1.79 obligations belong to the completed Phase 013-01-04 correction:
 
 - initial `/memory-context-intelligence:analysis` stays read-only and does not auto-select or auto-emit
 - explicit later user selection authorizes additional-stage creation only

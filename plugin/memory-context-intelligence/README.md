@@ -1,9 +1,10 @@
 # memory-context-intelligence
 
-> **Status:** Package `0.9.43` / governed `0.1.91` is [released](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/memory-context-intelligence--v0.9.43) and installed in the existing local scope. Trace-supported ambiguity/missing-procedure improvements may enrich the existing RULES owner; duplicates, violation-only repeats, completed and unresolved candidates remain suppressed. Skill35/35, package212/212, final metadata/validator and bounded full-guidance interpretation passed with no demonstrated baseline-to-candidate behavioral gain. Selected21-file installed-runtime and103-file coordinated public bytes/Git modes passed. Mainv10.80 alone is repository latest. [Phase075-01](phase/phase-075-01-incremental-rule-enrichment.md) and [receipt/exclusions](changelog/v0.1.91-incremental-rule-enrichment.changelog.md) own proof. Reload/new-session activation remains user-owned; no corpus analysis or measured model benefit claimed.
-> **Current Version:** 0.1.91
-> **Plugin Package Version:** 0.9.43
-> **Session:** 08244912-a195-4926-84e6-8c202c667ba5 (2026-11-11)
+> **Status:** Package `0.9.44` checks a requested session across the selected dates and reports which days supplied excerpts. [Phase078](phase/phase-078-incremental-analysis-progress.md) verified the [local update](changelog/v0.1.92-calendar-session-inspection.changelog.md), not a reload of the running session. See [GitHub Releases](https://github.com/DarKWinGTM/claude-code-rules/releases) for published packages. Check `claude plugin list --json` for your installed version.
+> **Previous public release:** [Package `0.9.43`](https://github.com/DarKWinGTM/claude-code-rules/releases/tag/memory-context-intelligence--v0.9.43) / governed `0.1.91` ([Phase075-01](phase/phase-075-01-incremental-rule-enrichment.md), [verification and exclusions](changelog/v0.1.91-incremental-rule-enrichment.changelog.md)).
+> **Current Version:** 0.1.92
+> **Plugin Package Version:** 0.9.44
+> **Updated:** 2026-12-29
 
 ---
 
@@ -30,9 +31,10 @@ Public surfaces defined in the current source:
 Current checked behavior that matters:
 - the default mode is **historical-first analysis**, not current-session-only summary
 - startup does fileless discovery only, then Claude interprets the natural-language request before preparation. Topic count, subject, language and depth stay as analysis/output instructions; only requested evidence restrictions/config/mode reach runtime. Before reading, choose1/3/7/14 calendar days and a Topic target or no minimum; ask only for missing values and preserve prior answers. Configured defaults may narrow that interval, not extend it; user text is not interpolated into eager shell execution
-- the selected interval is the whole invocation's date boundary, not a shard count or per-batch allowance. Include today, exclude older/future dates before hashing/reading, and do not replace missing days with older data. Each batch additionally caps10 shards, default8 records/6000 characters/65536 bytes per shard; unread tails remain pending
-- `analysis_window.coverage` distinguishes a complete contiguous batch from remaining days/tails. The caller must finish semantic analysis/eligibility and acknowledge that exact batch; preprocessing success does not advance progress
-- successful zero-topic analysis advances; failure, interruption, stale/corrupt state or changed consumed source keeps progress unchanged. Same-day/backdated appends are picked up later
+- the selected dates include today and bound the whole run. Missing dates are not replaced with older data. A date range is not a promise that every message was analyzed
+- incremental analysis reads at most 10 daily files per batch, with defaults of 8 records, 6,000 characters total and 65,536 bytes per file. `analysis_window.coverage` distinguishes the complete batch from the remaining days or unread portions
+- incremental progress advances only after the caller finishes analysis and eligibility checks and acknowledges that batch, even if no topics qualify. Failure, interruption, stale/corrupt state or changed consumed input does not advance it. Later runs can pick up new entries on previously read days
+- [inspecting a specific session](#narrowing-runs-intentionally) samples the requested session without advancing incremental progress
 - MCI owns `~/.claude/memory-context-intelligence/progress.json`, separate from config and Memsearch. It retains only bindings/cursors/hashes, not raw traces or transcripts. Completion is caller-attested, not independently proven model reasoning
 - explicit whole-period catch-up freezes the calendar interval and endpoint snapshot across batches/midnight; later appends wait for a new invocation. Exact date-window identity separates progress from legacy unrestricted pending without deleting/resetting it. No background service or corpus-sized model context is created
 - `topic_discovery_evidence` carries canonical minimized intake `content` and producer-owned refs, not 220-character display previews. Main-session local discovery is required even without workers; deterministic titles are advisory seeds, not a closed catalog
@@ -368,12 +370,11 @@ Core rules:
 
 ### Narrowing runs intentionally
 
-If you want a narrower review slice, the current design still supports concepts such as:
-- `day=YYYY-MM-DD`
-- `session=<id>`
-- `lookback=<minutes|hours>`
+Ask `/memory-context-intelligence:analysis` to review a specific session over a chosen period. For example, if the newest day contains only other sessions, a seven-day review can still find the requested session on earlier days. A fork reviewing its source does not count as confirmation in the calling session.
 
-But the checked public UX is intentionally built around the slash surface and guided helper first, not around making raw arguments the main normal path.
+- **Dates:** An explicit `session=<id>` checks available daily summaries newest first, up to the configured limit or 10 files, whichever is smaller. `day=YYYY-MM-DD`, same-day `lookback=<minutes|hours>` and direct same-day widening stay within one day. A saved session default alone does not enable cross-day inspection. An invalid or unreadable source policy or disabled trace evidence prevents expansion and is reported as a limitation.
+- **Sample:** A day without a match uses no excerpt slot. With seven selected files the default limit is 21 excerpts (`max(8, 3 × selected files)`, at most 30). An explicit record limit caps output, not the days searched. The character and per-file byte defaults stay the same. Multi-day sampling spreads excerpts across matching days and entries so a long report is less likely to crowd out a short reply.
+- **Coverage:** Compare the dates requested, files selected and read, days where the session was observed in the bytes read, and days represented in the excerpts. Stale input can be read without sending any excerpts for analysis. Filters, skipped files and truncation limit what can be concluded. The sample is not a full transcript, and the plugin does not fetch missing turns automatically.
 
 ### What this plugin is not
 
@@ -393,7 +394,7 @@ A better mental model is:
 
 ## Current truth summary
 
-If you want the shortest version, remember these 5 steps:
+These setup steps apply to the package available from your local marketplace. Check the installed version before relying on source-candidate behavior:
 1. add the local marketplace from `<template-root>`
 2. install `memory-context-intelligence@darkwingtm`
 3. run `/reload-plugins`
